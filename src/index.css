@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #9f3e47;
+  --color-surface: #fef5e4;
+  --color-primary-hover: #b84f59;
+}
+
+body {
+  font-family: "Roboto Mono", monospace;
+}
