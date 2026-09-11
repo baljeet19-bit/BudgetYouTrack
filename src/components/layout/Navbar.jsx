@@ -10,7 +10,7 @@ export default function Navbar() {
         lg:mx-20
         mt-4
 p-5
-        bg-white/60
+        bg-surface
         backdrop-blur-xl
         backdrop-saturate-150
 
@@ -51,7 +51,7 @@ p-5
             font-medium
             text-brand
             transition-all duration-200
-            hover:bg-white/50
+            hover:bg-surface
             hover:text-primary-hover
           "
         >
@@ -66,7 +66,7 @@ p-5
             font-medium
             text-brand
             transition-all duration-200
-            hover:bg-white/50
+            hover:bg-surface
             hover:text-primary-hover
           "
         >
@@ -81,7 +81,7 @@ p-5
             font-medium
             text-brand
             transition-all duration-200
-            hover:bg-white/50
+            hover:bg-surface
             hover:text-primary-hover
           "
         >
@@ -96,7 +96,7 @@ p-5
             font-medium
             text-brand
             transition-all duration-200
-            hover:bg-white/50
+            hover:bg-surface
             hover:text-primary-hover
           "
         >
@@ -111,7 +111,7 @@ p-5
             font-medium
             text-brand
             transition-all duration-200
-            hover:bg-white/50
+            hover:bg-surface
             hover:text-primary-hover
           "
         >
@@ -126,15 +126,15 @@ p-5
           flex items-center justify-center
           w-10 h-10
           rounded-full
-          bg-white/40
+          bg-surface
           border border-white/40
-          hover:bg-white/60
+          hover:bg-surface
           transition-all
         "
         onClick={openBar}
         id="open"
       >
-        <i className="fa-solid fa-bars text-gray-600"></i>
+        <i className="fa-solid fa-bars text-brand"></i>
       </button>
     </nav>
   );
