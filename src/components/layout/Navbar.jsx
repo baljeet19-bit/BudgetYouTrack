@@ -6,11 +6,10 @@ export default function Navbar() {
     <nav
       className="
         flex items-center justify-between
-        px-4 py-3
         md:px-6
         lg:mx-20
         mt-4
-
+p-5
         bg-white/60
         backdrop-blur-xl
         backdrop-saturate-150
