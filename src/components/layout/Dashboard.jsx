@@ -1,17 +1,26 @@
+import { useState } from "react";
 import expenses from "../../data/expanse";
 import SummaryCard from "./SummaryCard";
 import TransactionList from "../TransactionList";
-const totalIncome = expenses
-  .filter((item) => item.type == "income")
-  .reduce((total, item) => total + item.amount, 0);
-
-const totalExpanse = expenses
-  .filter((item) => item.type === "expense")
-  .reduce((total, item) => total + item.amount, 0);
-
-const balance = totalIncome - totalExpanse;
+import AddTransaction from "../AddTransaction";
 
 function Dashboard() {
+  const [transactions, setTransactions] = useState(expenses);
+
+  const totalIncome = transactions
+    .filter((item) => item.type === "income")
+    .reduce((total, item) => total + item.amount, 0);
+
+  const totalExpanse = transactions
+    .filter((item) => item.type === "expense")
+    .reduce((total, item) => total + item.amount, 0);
+
+  const balance = totalIncome - totalExpanse;
+
+  function handleAddTransaction(newTransaction) {
+    setTransactions((prevTransaction) => [newTransaction, ...prevTransaction]);
+  }
+
   return (
     <main className="container mx-auto">
       <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -20,7 +29,6 @@ function Dashboard() {
           amount={balance}
           icon="fa-solid fa-wallet"
           iconColor="text-brand"
-
         />
 
         <SummaryCard
@@ -37,7 +45,10 @@ function Dashboard() {
           iconColor="text-brand"
         />
       </div>
-      <TransactionList transactions={expenses}/>
+
+      <AddTransaction onAddTransaction={handleAddTransaction} />
+
+      <TransactionList transactions={transactions} />
     </main>
   );
 }
