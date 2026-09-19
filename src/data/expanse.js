@@ -5,6 +5,7 @@ const expenses = [
     amount: 50000,
     type: "income",
     category: "Salary",
+    date: "2026-09-01",
   },
   {
     id: 2,
@@ -12,6 +13,7 @@ const expenses = [
     amount: 15000,
     type: "expense",
     category: "Housing",
+    date: "2026-09-03",
   },
   {
     id: 3,
@@ -19,6 +21,7 @@ const expenses = [
     amount: 5000,
     type: "expense",
     category: "Food",
+    date: "2026-09-10",
   },
   {
     id: 4,
@@ -26,6 +29,7 @@ const expenses = [
     amount: 10000,
     type: "income",
     category: "Work",
+    date: "2026-09-12",
   },
 ];
 

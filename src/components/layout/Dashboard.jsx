@@ -6,6 +6,7 @@ import AddTransaction from "../AddTransaction";
 
 function Dashboard() {
   const [transactions, setTransactions] = useState(expenses);
+  const [editingTrans, setEditTrans] = useState(null);
 
   const totalIncome = transactions
     .filter((item) => item.type === "income")
@@ -20,6 +21,26 @@ function Dashboard() {
   function handleAddTransaction(newTransaction) {
     setTransactions((prevTransaction) => [newTransaction, ...prevTransaction]);
   }
+
+  const deleteTransaction = (id) => {
+    setTransactions((currentTransactions) =>
+      currentTransactions.filter((transaction) => transaction.id !== id),
+    );
+  };
+
+  const handleEditTrans = (transaction) => {
+    setEditTrans(transaction);
+  };
+
+  const onUpdateTransaction = (updatedTrans) => {
+    setTransactions((currentTransactions) =>
+      currentTransactions.map((transaction) =>
+        transaction.id === updatedTrans.id ? updatedTrans : transaction,
+      ),
+    );
+
+    setEditTrans(null);
+  };
 
   return (
     <main className="container mx-auto">
@@ -46,9 +67,17 @@ function Dashboard() {
         />
       </div>
 
-      <AddTransaction onAddTransaction={handleAddTransaction} />
+      <AddTransaction
+        onAddTransaction={handleAddTransaction}
+        onUpdateTransaction={onUpdateTransaction}
+        editingTrans={editingTrans}
+      />
 
-      <TransactionList transactions={transactions} />
+      <TransactionList
+        onDeleteTransaction={deleteTransaction}
+        transactions={transactions}
+        onEditTransaction={handleEditTrans}
+      />
     </main>
   );
 }

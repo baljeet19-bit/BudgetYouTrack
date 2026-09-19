@@ -1,6 +1,26 @@
-import { useState } from "react";
+import { useState , useEffect} from "react";
 
-function AddTransaction({ onAddTransaction }) {
+function AddTransaction({
+  onAddTransaction,
+  editingTrans,
+  onUpdateTransaction,
+}) {
+  const [title, setTitle] = useState("");
+  const [amount, setAmount] = useState("");
+  const [type, setType] = useState("");
+  const [category, setCategory] = useState("");
+
+
+  useEffect(() => {
+    if(editingTrans){
+      setTitle(editingTrans.title);
+      setAmount(editingTrans.amount);
+      setType(editingTrans.type);
+      setCategory(editingTrans.category);
+    }
+  },[editingTrans]);
+
+
   function handleSubmit(e) {
     e.preventDefault();
 
@@ -18,34 +38,38 @@ function AddTransaction({ onAddTransaction }) {
       alert("Please enter an amount greater than zero.");
       return;
     }
-    const newTransaction = {
-      id: crypto.randomUUID(),
+ 
+
+    const transactionData = {
+      id: editingTrans ? editingTrans.id : crypto.randomUUID(),
       title: title.trim(),
       amount: numericAmount,
-      type: type,
-      category: category,
+      type,
+      category,
     };
-    // Call the function received from Dashboard.
-    onAddTransaction(newTransaction);
+
+    if (editingTrans) {
+      onUpdateTransaction(transactionData);
+    } else {
+      onAddTransaction(transactionData);
+    }
 
     // Reset the fields for the next transaction.
     setTitle("");
     setAmount("");
-    setType("expense");
+    setType("");
     setCategory("");
   }
 
-  const [title, setTitle] = useState("");
-  const [amount, setAmount] = useState("");
-  const [type, setType] = useState("");
-  const [category, setCategory] = useState("");
 
   return (
     <form
       className="mt-8 rounded-lg bg-surface p-6 shadow"
       onSubmit={handleSubmit}
     >
-      <h2 className="mb-4 text-xl font-bold">Add Transaction</h2>
+      <h2 className="mb-4 text-xl font-bold">
+        {editingTrans ? "Edit Transaction" : "Add Transaction"}
+      </h2>
 
       <label htmlFor="transaction-title" className="mb-2 block font-medium">
         Transaction Title
@@ -123,19 +147,20 @@ function AddTransaction({ onAddTransaction }) {
           </select>
         </div>
       </div>
-      <div className="mt-4 rounded-lg bg-gray-50 p-4 text-sm text-gray-600">
-        <p>Title: {title}</p>
-        <p>Amount: {amount}</p>
-        <p>Type: {type}</p>
-        <p>Category: {category}</p>
-      </div>
-      <button
-        type="submit"
-        className="mt-4 cursor-pointer rounded-lg bg-[#9f3e47] px-5 py-3 font-medium text-white hover:opacity-90"
-      >
-        <i className="fa-solid fa-plus mr-2" aria-hidden="true"></i>
-        Add Transaction
-      </button>
+
+   <button
+  type="submit"
+  className="mt-4 cursor-pointer rounded-lg bg-[#9f3e47] px-5 py-3 font-medium text-white hover:opacity-90"
+>
+  <i
+    className={`fa-solid ${
+      editingTrans ? "fa-pen" : "fa-plus"
+    } mr-2`}
+    aria-hidden="true"
+  ></i>
+
+  {editingTrans ? "Update Transaction" : "Add Transaction"}
+</button>
     </form>
   );
 }
