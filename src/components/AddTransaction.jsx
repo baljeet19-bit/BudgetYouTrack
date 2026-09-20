@@ -1,4 +1,4 @@
-import { useState , useEffect} from "react";
+import { useState, useEffect } from "react";
 
 function AddTransaction({
   onAddTransaction,
@@ -9,17 +9,17 @@ function AddTransaction({
   const [amount, setAmount] = useState("");
   const [type, setType] = useState("");
   const [category, setCategory] = useState("");
-
+  const [date, setDate] = useState("");
 
   useEffect(() => {
-    if(editingTrans){
+    if (editingTrans) {
       setTitle(editingTrans.title);
       setAmount(editingTrans.amount);
       setType(editingTrans.type);
       setCategory(editingTrans.category);
+      setDate(editingTrans.date);
     }
-  },[editingTrans]);
-
+  }, [editingTrans]);
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -38,7 +38,6 @@ function AddTransaction({
       alert("Please enter an amount greater than zero.");
       return;
     }
- 
 
     const transactionData = {
       id: editingTrans ? editingTrans.id : crypto.randomUUID(),
@@ -46,6 +45,7 @@ function AddTransaction({
       amount: numericAmount,
       type,
       category,
+      date,
     };
 
     if (editingTrans) {
@@ -59,8 +59,8 @@ function AddTransaction({
     setAmount("");
     setType("");
     setCategory("");
+    setDate("");
   }
-
 
   return (
     <form
@@ -106,6 +106,18 @@ function AddTransaction({
         </div>
 
         <div>
+          <label htmlFor="transaction-date" className="mb-2 block font-medium">
+            Date
+          </label>
+          <input
+            type="date"
+            id="transaction-date"
+            value={date}
+            onChange={(e) => setDate(() => e.target.value)}
+            className=" w-full rounded-lg border border-gray-300 p-3 focus: outline-none focus: ring-2 focus: ring-[#9f3e47]"
+          />
+        </div>
+        <div>
           <label htmlFor="transaction-type" className="mb-2 block font-medium">
             Transaction Type
           </label>
@@ -148,19 +160,17 @@ function AddTransaction({
         </div>
       </div>
 
-   <button
-  type="submit"
-  className="mt-4 cursor-pointer rounded-lg bg-[#9f3e47] px-5 py-3 font-medium text-white hover:opacity-90"
->
-  <i
-    className={`fa-solid ${
-      editingTrans ? "fa-pen" : "fa-plus"
-    } mr-2`}
-    aria-hidden="true"
-  ></i>
+      <button
+        type="submit"
+        className="mt-4 cursor-pointer rounded-lg bg-[#9f3e47] px-5 py-3 font-medium text-white hover:opacity-90"
+      >
+        <i
+          className={`fa-solid ${editingTrans ? "fa-pen" : "fa-plus"} mr-2`}
+          aria-hidden="true"
+        ></i>
 
-  {editingTrans ? "Update Transaction" : "Add Transaction"}
-</button>
+        {editingTrans ? "Update Transaction" : "Add Transaction"}
+      </button>
     </form>
   );
 }
