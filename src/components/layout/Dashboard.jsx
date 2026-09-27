@@ -3,6 +3,8 @@ import expenses from "../../data/expanse";
 import SummaryCard from "./SummaryCard";
 import TransactionList from "../TransactionList";
 import AddTransaction from "../AddTransaction";
+import ExpanseOverview from "../ExpanseOverview";
+import ExpenseChart from "../ExpanseChart";
 
 function Dashboard() {
   const [transactions, setTransactions] = useState(expenses);
@@ -43,7 +45,7 @@ function Dashboard() {
   };
 
   return (
-    <main className="container mx-auto">
+    <main className="mx-auto w-full max-w-7xl px-4 pb-8 sm:px-6">
       <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
         <SummaryCard
           title="Total Balance"
@@ -66,18 +68,20 @@ function Dashboard() {
           iconColor="text-brand"
         />
       </div>
-
+      <TransactionList
+        onDeleteTransaction={deleteTransaction}
+        transactions={transactions}
+        onEditTransaction={handleEditTrans}
+      />
       <AddTransaction
         onAddTransaction={handleAddTransaction}
         onUpdateTransaction={onUpdateTransaction}
         editingTrans={editingTrans}
       />
 
-      <TransactionList
-        onDeleteTransaction={deleteTransaction}
-        transactions={transactions}
-        onEditTransaction={handleEditTrans}
-      />
+      <ExpenseChart transactions={transactions}/>
+
+      <ExpanseOverview transactions={transactions} />
     </main>
   );
 }
