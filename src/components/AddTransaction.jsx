@@ -4,6 +4,7 @@ function AddTransaction({
   onAddTransaction,
   editingTrans,
   onUpdateTransaction,
+  onCancelEdit,
 }) {
   const [title, setTitle] = useState("");
   const [amount, setAmount] = useState("");
@@ -63,10 +64,7 @@ function AddTransaction({
   }
 
   return (
-    <form
-      className="glass-panel mt-8 p-6"
-      onSubmit={handleSubmit}
-    >
+    <form className="glass-panel mt-8 p-6" onSubmit={handleSubmit}>
       <h2 className="mb-4 text-xl font-bold">
         {editingTrans ? "Edit Transaction" : "Add Transaction"}
       </h2>
@@ -160,17 +158,29 @@ function AddTransaction({
         </div>
       </div>
 
-      <button
-        type="submit"
-        className="glass-button mt-4 cursor-pointer rounded-xl px-5 py-3 font-medium"
-      >
-        <i
-          className={`fa-solid ${editingTrans ? "fa-pen" : "fa-plus"} mr-2`}
-          aria-hidden="true"
-        ></i>
+      <div className="mt-4 flex gap-3">
+        <button
+          type="submit"
+          className="glass-button cursor-pointer rounded-xl px-5 py-3 font-medium"
+        >
+          <i
+            className={`fa-solid ${editingTrans ? "fa-pen" : "fa-plus"} mr-2`}
+            aria-hidden="true"
+          ></i>
 
-        {editingTrans ? "Update Transaction" : "Add Transaction"}
-      </button>
+          {editingTrans ? "Update Transaction" : "Add Transaction"}
+        </button>
+
+        {editingTrans && (
+          <button
+            type="button"
+            onClick={onCancelEdit}
+            className="glass-control cursor-pointer rounded-xl px-5 py-3 font-medium"
+          >
+            Cancel
+          </button>
+        )}
+      </div>
     </form>
   );
 }
