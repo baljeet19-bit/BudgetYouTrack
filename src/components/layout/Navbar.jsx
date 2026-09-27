@@ -1,141 +1,70 @@
+import { useState } from "react";
 import logo from "../../assets/logo.png";
-import { openBar } from "../../script.js";
+
+const navItems = ["Dashboard", "Transaction", "Categories", "Budgets", "Reports"];
+
+const linkClasses =
+  "nav-link rounded-full px-3 py-2 font-medium text-violet-100 transition-all duration-200 hover:bg-white/10 hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300";
 
 export default function Navbar() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
-    <nav
-      className="
-        flex items-center justify-between
-        md:px-6
-        lg:mx-20
-        mt-4
-p-5
-        bg-surface
-        backdrop-blur-xl
-        backdrop-saturate-150
-
-        border border-white/40
-        shadow-[0_8px_30px_rgba(0,0,0,0.08)]
-
-        rounded-full
-      "
-    >
-      {/* Logo */}
-      <a href="#" id="brand" className="flex items-center gap-3 md:gap-4">
-        <img
-          src={logo}
-          alt="Logo"
-          className="w-10 h-10 md:w-11 md:h-11 object-contain"
-        />
-
-        <span className="text-base md:text-lg font-medium text-brand">
-          Expense Tracking
-        </span>
-      </a>
-
-      {/* Desktop Menu */}
-      <div
-        id="nav-menu"
-        className="
-          hidden md:flex
-          items-center
-          gap-6
-          mr-2
-        "
-      >
-        <a
-          href="#"
-          className="
-            px-3 py-2
-            rounded-full
-            font-medium
-            text-brand
-            transition-all duration-200
-            hover:bg-surface
-            hover:text-primary-hover
-          "
-        >
-          Dashboard
+    <nav className="site-navbar glass-panel w-full" aria-label="Main navigation">
+      <div className="flex w-full items-center justify-between px-4 py-3 sm:px-6">
+        <a href="#" id="brand" className="flex shrink-0 items-center">
+          <img
+            src={logo}
+            alt="BudgetYouTrack"
+            className="h-14 w-auto object-contain brightness-0 invert sm:h-16 lg:h-20"
+          />
         </a>
 
-        <a
-          href="#"
-          className="
-            px-3 py-2
-            rounded-full
-            font-medium
-            text-brand
-            transition-all duration-200
-            hover:bg-surface
-            hover:text-primary-hover
-          "
+        <div
+          id="nav-menu"
+          className="ml-auto mr-2 hidden items-center gap-3 lg:flex xl:gap-6"
         >
-          Transaction
-        </a>
+          {navItems.map((item) => (
+            <a key={item} href="#" className={linkClasses}>
+              {item}
+            </a>
+          ))}
+        </div>
 
-        <a
-          href="#"
-          className="
-            px-3 py-2
-            rounded-full
-            font-medium
-            text-brand
-            transition-all duration-200
-            hover:bg-surface
-            hover:text-primary-hover
-          "
+        <button
+          type="button"
+          className="ml-auto flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/8 transition-all hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300 lg:hidden"
+          onClick={() => setIsMenuOpen((current) => !current)}
+          aria-controls="mobile-navigation"
+          aria-expanded={isMenuOpen}
+          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
         >
-          Categories
-        </a>
-
-        <a
-          href="#"
-          className="
-            px-3 py-2
-            rounded-full
-            font-medium
-            text-brand
-            transition-all duration-200
-            hover:bg-surface
-            hover:text-primary-hover
-          "
-        >
-          Budgets
-        </a>
-
-        <a
-          href="#"
-          className="
-            px-3 py-2
-            rounded-full
-            font-medium
-            text-brand
-            transition-all duration-200
-            hover:bg-surface
-            hover:text-primary-hover
-          "
-        >
-          Reports
-        </a>
+          <i
+            className={`fa-solid ${isMenuOpen ? "fa-xmark" : "fa-bars"} text-violet-100`}
+            aria-hidden="true"
+          ></i>
+        </button>
       </div>
 
-      {/* Mobile Menu Button */}
-      <button
-        className="
-          md:hidden
-          flex items-center justify-center
-          w-10 h-10
-          rounded-full
-          bg-surface
-          border border-white/40
-          hover:bg-surface
-          transition-all
-        "
-        onClick={openBar}
-        id="open"
+      <div
+        id="mobile-navigation"
+        className={`mx-auto grid w-full max-w-7xl overflow-hidden px-4 transition-[max-height,opacity,padding] duration-200 sm:px-6 lg:hidden ${
+          isMenuOpen
+            ? "max-h-80 border-t border-white/10 py-3 opacity-100"
+            : "pointer-events-none max-h-0 py-0 opacity-0"
+        }`}
       >
-        <i className="fa-solid fa-bars text-brand"></i>
-      </button>
+        {navItems.map((item) => (
+          <a
+            key={item}
+            href="#"
+            className={`${linkClasses} text-center`}
+            onClick={() => setIsMenuOpen(false)}
+          >
+            {item}
+          </a>
+        ))}
+      </div>
     </nav>
   );
 }

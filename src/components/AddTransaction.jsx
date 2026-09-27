@@ -64,7 +64,7 @@ function AddTransaction({
 
   return (
     <form
-      className="mt-8 rounded-lg bg-surface p-6 shadow"
+      className="glass-panel mt-8 p-6"
       onSubmit={handleSubmit}
     >
       <h2 className="mb-4 text-xl font-bold">
@@ -81,7 +81,7 @@ function AddTransaction({
         placeholder="e.g. Groceries"
         value={title}
         onChange={(event) => setTitle(event.target.value)}
-        className="w-full rounded-lg border border-gray-300 p-3 focus:outline-none focus:ring-2 focus:ring-brand"
+        className="glass-control w-full rounded-xl p-3"
       />
 
       <div className="mt-4 space-y-4">
@@ -101,7 +101,7 @@ function AddTransaction({
             placeholder="e.g. 500"
             value={amount}
             onChange={(event) => setAmount(event.target.value)}
-            className="w-full rounded-lg border border-gray-300 p-3 focus:outline-none focus:ring-2 focus:ring-[#9f3e47]"
+            className="glass-control w-full rounded-xl p-3"
           />
         </div>
 
@@ -114,7 +114,7 @@ function AddTransaction({
             id="transaction-date"
             value={date}
             onChange={(e) => setDate(() => e.target.value)}
-            className=" w-full rounded-lg border border-gray-300 p-3 focus: outline-none focus: ring-2 focus: ring-[#9f3e47]"
+            className="glass-control w-full rounded-xl p-3 [color-scheme:dark]"
           />
         </div>
         <div>
@@ -126,7 +126,7 @@ function AddTransaction({
             id="transaction-type"
             value={type}
             onChange={(event) => setType(event.target.value)}
-            className="w-full rounded-lg border border-gray-300 p-3 focus:outline-none focus:ring-2 focus:ring-[#9f3e47]"
+            className="glass-control w-full rounded-xl p-3"
           >
             <option value="">Select type</option>
             <option value="expense">Expense</option>
@@ -146,7 +146,7 @@ function AddTransaction({
             id="transaction-category"
             value={category}
             onChange={(event) => setCategory(event.target.value)}
-            className="w-full rounded-lg border border-gray-300 p-3 focus:outline-none focus:ring-2 focus:ring-[#9f3e47]"
+            className="glass-control w-full rounded-xl p-3"
           >
             <option value="">Select category</option>
             <option value="Food">Food</option>
@@ -162,7 +162,7 @@ function AddTransaction({
 
       <button
         type="submit"
-        className="mt-4 cursor-pointer rounded-lg bg-[#9f3e47] px-5 py-3 font-medium text-white hover:opacity-90"
+        className="glass-button mt-4 cursor-pointer rounded-xl px-5 py-3 font-medium"
       >
         <i
           className={`fa-solid ${editingTrans ? "fa-pen" : "fa-plus"} mr-2`}
