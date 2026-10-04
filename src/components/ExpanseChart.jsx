@@ -7,9 +7,10 @@ import {
   Legend,
   ResponsiveContainer,
 } from "recharts";
+import { expenseByCategory, formatCurrency, transactionTotals } from "../utils/finance.js";
 
 const COLORS = [
-  "#8b5cf6",
+  "#9f3e47",
   "#3b82f6",
   "#c084fc",
   "#22d3ee",
@@ -17,43 +18,14 @@ const COLORS = [
   "#6366f1",
 ];
 
-const formatCurrency = (value) =>
-  new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(value);
+function ExpenseChart({ transactions, emptyDescription = "Add an expense to see its category breakdown." }) {
+  const chartData = expenseByCategory(transactions);
 
-function ExpenseChart({ transactions }) {
-  const expenseTransactions = transactions.filter(
-    (transaction) => transaction.type === "expense",
-  );
-
-  const categoryTotals = expenseTransactions.reduce((totals, transaction) => {
-    if (!totals[transaction.category]) {
-      totals[transaction.category] = 0;
-    }
-
-    totals[transaction.category] += transaction.amount;
-
-    return totals;
-  }, {});
-
-  const chartData = Object.entries(categoryTotals).map(
-    ([category, amount]) => ({
-      name: category,
-      value: amount,
-    }),
-  );
-
-  const totalExpenses = chartData.reduce(
-    (total, category) => total + category.value,
-    0,
-  );
+  const totalExpenses = transactionTotals(transactions).expense;
 
   return (
     <section
-      className="glass-panel mt-8 overflow-hidden p-5 sm:p-6"
+      className="glass-panel mt-8 min-w-0 overflow-hidden p-5 sm:p-6"
       aria-labelledby="expense-chart-heading"
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -83,7 +55,7 @@ function ExpenseChart({ transactions }) {
           </span>
           <p className="font-medium text-violet-100">No expense data yet</p>
           <p className="mt-1 text-sm text-violet-200/55">
-            Add an expense to see its category breakdown.
+            {emptyDescription}
           </p>
         </div>
       ) : (
@@ -92,7 +64,7 @@ function ExpenseChart({ transactions }) {
           role="img"
           aria-label={`Expense distribution across ${chartData.length} categories, totaling ${formatCurrency(totalExpenses)}`}
         >
-          <ResponsiveContainer width="100%" height="100%">
+          <ResponsiveContainer width="100%" height="100%" minWidth={0}>
             <PieChart accessibilityLayer>
               <Pie
                 data={chartData}
@@ -142,7 +114,7 @@ function ExpenseChart({ transactions }) {
                 iconType="circle"
                 iconSize={9}
                 formatter={(value) => (
-                  <span className="text-xs text-violet-200/70 sm:text-sm">
+                  <span className="break-all text-xs text-violet-200/70 sm:text-sm">
                     {value}
                   </span>
                 )}

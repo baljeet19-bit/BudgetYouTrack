@@ -1,176 +1,88 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { Link } from "react-router";
+import { toPaise, validateTransaction } from "../utils/finance.js";
+import FieldError from "./FieldError.jsx";
 
-function AddTransaction({
-  onAddTransaction,
-  editingTrans,
-  onUpdateTransaction,
-}) {
-  const [title, setTitle] = useState("");
-  const [amount, setAmount] = useState("");
-  const [type, setType] = useState("");
-  const [category, setCategory] = useState("");
-  const [date, setDate] = useState("");
+function AddTransaction({ categories, onSaveTransaction, editingTrans, onCancelEdit }) {
+  const emptyForm = { title: "", amount: "", type: "", category: "", date: "" };
+  const [form, setForm] = useState(() => editingTrans ? { ...editingTrans } : emptyForm);
+  const [errors, setErrors] = useState({});
+  const [message, setMessage] = useState("");
 
-  useEffect(() => {
-    if (editingTrans) {
-      setTitle(editingTrans.title);
-      setAmount(editingTrans.amount);
-      setType(editingTrans.type);
-      setCategory(editingTrans.category);
-      setDate(editingTrans.date);
+  const changeField = (event) => {
+    const { name, value } = event.target;
+    setForm((current) => ({ ...current, [name]: value }));
+    setErrors((current) => ({ ...current, [name]: "" }));
+    setMessage("");
+  };
+
+  const fieldProps = (name) => ({
+    id: `transaction-${name}`, name, value: form[name], onChange: changeField,
+    "aria-invalid": Boolean(errors[name]),
+    "aria-describedby": errors[name] ? `transaction-${name}-error` : undefined,
+    className: "glass-control w-full min-w-0 rounded-xl p-3",
+  });
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    const nextErrors = validateTransaction(form, categories);
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length) return;
+    onSaveTransaction({
+      ...form, id: editingTrans?.id ?? crypto.randomUUID(),
+      title: form.title.trim(), amount: toPaise(form.amount) / 100,
+    });
+    if (!editingTrans) {
+      setForm(emptyForm);
+      setMessage("Transaction added.");
     }
-  }, [editingTrans]);
-
-  function handleSubmit(e) {
-    e.preventDefault();
-
-    const numericAmount = Number(amount);
-
-    if (!title.trim() || !category) {
-      alert("Please enter title and choose a category");
-      return;
-    }
-    if (!type) {
-      alert("Please choose a transaction type.");
-      return;
-    }
-    if (!Number.isFinite(numericAmount) || numericAmount <= 0) {
-      alert("Please enter an amount greater than zero.");
-      return;
-    }
-
-    const transactionData = {
-      id: editingTrans ? editingTrans.id : crypto.randomUUID(),
-      title: title.trim(),
-      amount: numericAmount,
-      type,
-      category,
-      date,
-    };
-
-    if (editingTrans) {
-      onUpdateTransaction(transactionData);
-    } else {
-      onAddTransaction(transactionData);
-    }
-
-    // Reset the fields for the next transaction.
-    setTitle("");
-    setAmount("");
-    setType("");
-    setCategory("");
-    setDate("");
   }
 
   return (
-    <form
-      className="glass-panel mt-8 p-6"
-      onSubmit={handleSubmit}
-    >
-      <h2 className="mb-4 text-xl font-bold">
-        {editingTrans ? "Edit Transaction" : "Add Transaction"}
-      </h2>
+    <form className="glass-panel mt-8 p-5 sm:p-6" onSubmit={handleSubmit} noValidate aria-labelledby="transaction-form-heading">
+      <h2 id="transaction-form-heading" className="mb-5 text-xl font-bold">{editingTrans ? "Edit Transaction" : "Add Transaction"}</h2>
+      <label htmlFor="transaction-title" className="mb-2 block font-medium">Transaction Title</label>
+      <input {...fieldProps("title")} type="text" placeholder="e.g. Groceries" required />
+      <FieldError id="transaction-title-error" message={errors.title} />
 
-      <label htmlFor="transaction-title" className="mb-2 block font-medium">
-        Transaction Title
-      </label>
-
-      <input
-        id="transaction-title"
-        type="text"
-        placeholder="e.g. Groceries"
-        value={title}
-        onChange={(event) => setTitle(event.target.value)}
-        className="glass-control w-full rounded-xl p-3"
-      />
-
-      <div className="mt-4 space-y-4">
-        <div>
-          <label
-            htmlFor="transaction-amount"
-            className="mb-2 block font-medium"
-          >
-            Amount (₹)
-          </label>
-
-          <input
-            id="transaction-amount"
-            type="number"
-            min="0.01"
-            step="0.01"
-            placeholder="e.g. 500"
-            value={amount}
-            onChange={(event) => setAmount(event.target.value)}
-            className="glass-control w-full rounded-xl p-3"
-          />
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="min-w-0">
+          <label htmlFor="transaction-amount" className="mb-2 block font-medium">Amount (₹)</label>
+          <input {...fieldProps("amount")} type="number" min="0.01" step="0.01" placeholder="e.g. 500" required />
+          <FieldError id="transaction-amount-error" message={errors.amount} />
         </div>
-
-        <div>
-          <label htmlFor="transaction-date" className="mb-2 block font-medium">
-            Date
-          </label>
-          <input
-            type="date"
-            id="transaction-date"
-            value={date}
-            onChange={(e) => setDate(() => e.target.value)}
-            className="glass-control w-full rounded-xl p-3 [color-scheme:dark]"
-          />
+        <div className="min-w-0">
+          <label htmlFor="transaction-date" className="mb-2 block font-medium">Date</label>
+          <input {...fieldProps("date")} type="date" required />
+          <FieldError id="transaction-date-error" message={errors.date} />
         </div>
-        <div>
-          <label htmlFor="transaction-type" className="mb-2 block font-medium">
-            Transaction Type
-          </label>
-
-          <select
-            id="transaction-type"
-            value={type}
-            onChange={(event) => setType(event.target.value)}
-            className="glass-control w-full rounded-xl p-3"
-          >
+        <div className="min-w-0">
+          <label htmlFor="transaction-type" className="mb-2 block font-medium">Transaction Type</label>
+          <select {...fieldProps("type")} required>
             <option value="">Select type</option>
             <option value="expense">Expense</option>
             <option value="income">Income</option>
           </select>
+          <FieldError id="transaction-type-error" message={errors.type} />
         </div>
-
-        <div>
-          <label
-            htmlFor="transaction-category"
-            className="mb-2 block font-medium"
-          >
-            Category
-          </label>
-
-          <select
-            id="transaction-category"
-            value={category}
-            onChange={(event) => setCategory(event.target.value)}
-            className="glass-control w-full rounded-xl p-3"
-          >
+        <div className="min-w-0">
+          <label htmlFor="transaction-category" className="mb-2 block font-medium">Category</label>
+          <select {...fieldProps("category")} required>
             <option value="">Select category</option>
-            <option value="Food">Food</option>
-            <option value="Housing">Housing</option>
-            <option value="Transport">Transport</option>
-            <option value="Shopping">Shopping</option>
-            <option value="Salary">Salary</option>
-            <option value="Work">Work</option>
-            <option value="Other">Other</option>
+            {categories.map((category) => <option key={category.id} value={category.name}>{category.name}</option>)}
           </select>
+          <FieldError id="transaction-category-error" message={errors.category} />
+          {categories.length === 0 && <p className="mt-2 text-sm text-violet-200/70">Add a category first on the <Link to="/categories" className="text-violet-200 underline">Categories page</Link>.</p>}
         </div>
       </div>
-
-      <button
-        type="submit"
-        className="glass-button mt-4 cursor-pointer rounded-xl px-5 py-3 font-medium"
-      >
-        <i
-          className={`fa-solid ${editingTrans ? "fa-pen" : "fa-plus"} mr-2`}
-          aria-hidden="true"
-        ></i>
-
-        {editingTrans ? "Update Transaction" : "Add Transaction"}
-      </button>
+      <div className="mt-5 flex flex-wrap gap-3">
+        <button type="submit" className="glass-button cursor-pointer rounded-xl px-5 py-3 font-medium">
+          <i className={`fa-solid ${editingTrans ? "fa-pen" : "fa-plus"} mr-2`} aria-hidden="true"></i>
+          {editingTrans ? "Update Transaction" : "Add Transaction"}
+        </button>
+        {editingTrans && <button type="button" onClick={onCancelEdit} className="glass-control cursor-pointer rounded-xl px-5 py-3 font-medium">Cancel</button>}
+      </div>
+      <p className="mt-3 text-sm text-emerald-300" role="status">{message}</p>
     </form>
   );
 }
