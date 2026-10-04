@@ -1,67 +1,47 @@
 import { useState } from "react";
+import TransactionList from "../components/TransactionList.jsx";
+import AddTransaction from "../components/AddTransaction.jsx";
 
-import TransactionList from "../components/TransactionList";
-import AddTransaction from "../components/AddTransaction";
-
-function Transaction({ transactions, setTransactions }) {
+function Transaction({ transactions, categories, onSaveTransaction, onDeleteTransaction }) {
   const [editingTransaction, setEditingTransaction] = useState(null);
-
-  const addTransaction = (transaction) => {
-    setTransactions((currentTransactions) => [
-      transaction,
-      ...currentTransactions,
-    ]);
-  };
+  const [message, setMessage] = useState("");
 
   const deleteTransaction = (id) => {
-    setTransactions((currentTransactions) =>
-      currentTransactions.filter((transaction) => transaction.id !== id),
-    );
-
-    if (editingTransaction?.id === id) {
-      setEditingTransaction(null);
-    }
+    onDeleteTransaction(id);
+    setMessage("Transaction deleted.");
+    if (editingTransaction?.id === id) setEditingTransaction(null);
   };
 
-  const updateTransaction = (updatedTransaction) => {
-    setTransactions((currentTransactions) =>
-      currentTransactions.map((transaction) =>
-        transaction.id === updatedTransaction.id
-          ? updatedTransaction
-          : transaction,
-      ),
-    );
-
+  const saveTransaction = (transaction) => {
+    onSaveTransaction(transaction);
+    setMessage(editingTransaction ? "Transaction updated." : "");
     setEditingTransaction(null);
   };
 
   const editTransaction = (transaction) => {
     setEditingTransaction(transaction);
+    setMessage("");
     requestAnimationFrame(() => {
-      document
-        .querySelector("#transaction-title")
-        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("transaction-title")?.focus({ preventScroll: true });
+      document.getElementById("transaction-title")?.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   };
 
-  const cancelEdit = () => {
-    setEditingTransaction(null);
-  };
-
   return (
-    <main className="container mx-auto px-4 py-6">
+    <main className="page-container">
       <h1 className="text-2xl font-bold">Transactions</h1>
-
+      <p className="mt-2 text-sm text-violet-200/60">Track your income and expenses in one place.</p>
       <AddTransaction
         key={editingTransaction?.id ?? "new-transaction"}
-        onAddTransaction={addTransaction}
+        categories={categories}
+        onSaveTransaction={saveTransaction}
         editingTrans={editingTransaction}
-        onUpdateTransaction={updateTransaction}
-        onCancelEdit={cancelEdit}
+        onCancelEdit={() => setEditingTransaction(null)}
       />
-
+      <p role="status" className="mt-3 text-sm text-emerald-300">{message}</p>
       <TransactionList
         transactions={transactions}
+        categories={categories}
         onDeleteTransaction={deleteTransaction}
         onEditTransaction={editTransaction}
       />

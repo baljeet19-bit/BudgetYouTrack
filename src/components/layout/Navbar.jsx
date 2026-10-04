@@ -4,7 +4,7 @@ import { NavLink } from "react-router";
 
 const navItems = [
   { label: "Dashboard", path: "/" },
-  { label: "Transaction", path: "/transactions" },
+  { label: "Transaction", path: "/transaction" },
   { label: "Categories", path: "/categories" },
   { label: "Budgets", path: "/budgets" },
   { label: "Reports", path: "/reports" },
@@ -83,6 +83,7 @@ export default function Navbar() {
       {/* Mobile Navigation */}
       <div
         id="mobile-navigation"
+        inert={!isMenuOpen}
         className={`mx-auto grid w-full max-w-7xl overflow-hidden px-4 transition-[max-height,opacity,padding] duration-200 sm:px-6 lg:hidden ${
           isMenuOpen
             ? "max-h-80 border-t border-white/10 py-3 opacity-100"
