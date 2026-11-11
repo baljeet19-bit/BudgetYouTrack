@@ -20,7 +20,7 @@ function AddTransaction({ categories, onSaveTransaction, editingTrans, onCancelE
     id: `transaction-${name}`, name, value: form[name], onChange: changeField,
     "aria-invalid": Boolean(errors[name]),
     "aria-describedby": errors[name] ? `transaction-${name}-error` : undefined,
-    className: "glass-control w-full min-w-0 rounded-xl p-3",
+    className: "control w-full min-w-0 rounded-xl p-3",
   });
 
   function handleSubmit(event) {
@@ -39,7 +39,7 @@ function AddTransaction({ categories, onSaveTransaction, editingTrans, onCancelE
   }
 
   return (
-    <form className="glass-panel mt-8 p-5 sm:p-6" onSubmit={handleSubmit} noValidate aria-labelledby="transaction-form-heading">
+    <form className="panel mt-8 p-5 sm:p-6" onSubmit={handleSubmit} noValidate aria-labelledby="transaction-form-heading">
       <h2 id="transaction-form-heading" className="mb-5 text-xl font-bold">{editingTrans ? "Edit Transaction" : "Add Transaction"}</h2>
       <label htmlFor="transaction-title" className="mb-2 block font-medium">Transaction Title</label>
       <input {...fieldProps("title")} type="text" placeholder="e.g. Groceries" required />
@@ -72,17 +72,17 @@ function AddTransaction({ categories, onSaveTransaction, editingTrans, onCancelE
             {categories.map((category) => <option key={category.id} value={category.name}>{category.name}</option>)}
           </select>
           <FieldError id="transaction-category-error" message={errors.category} />
-          {categories.length === 0 && <p className="mt-2 text-sm text-violet-200/70">Add a category first on the <Link to="/categories" className="text-violet-200 underline">Categories page</Link>.</p>}
+          {categories.length === 0 && <p className="mt-2 text-sm text-muted">Add a category first on the <Link to="/categories" className="text-muted underline">Categories page</Link>.</p>}
         </div>
       </div>
       <div className="mt-5 flex flex-wrap gap-3">
-        <button type="submit" className="glass-button cursor-pointer rounded-xl px-5 py-3 font-medium">
+        <button type="submit" className="primary-button cursor-pointer rounded-xl px-5 py-3 font-medium">
           <i className={`fa-solid ${editingTrans ? "fa-pen" : "fa-plus"} mr-2`} aria-hidden="true"></i>
           {editingTrans ? "Update Transaction" : "Add Transaction"}
         </button>
-        {editingTrans && <button type="button" onClick={onCancelEdit} className="glass-control cursor-pointer rounded-xl px-5 py-3 font-medium">Cancel</button>}
+        {editingTrans && <button type="button" onClick={onCancelEdit} className="control cursor-pointer rounded-xl px-5 py-3 font-medium">Cancel</button>}
       </div>
-      <p className="mt-3 text-sm text-emerald-300" role="status">{message}</p>
+      <p className="mt-3 text-sm text-success" role="status">{message}</p>
     </form>
   );
 }

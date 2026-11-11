@@ -12,17 +12,17 @@ function Reports({ transactions }) {
   return (
     <main className="page-container">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div><h1 className="text-2xl font-bold">Reports</h1><p className="mt-2 text-sm text-violet-200/60">Your income and spending for {isValidMonth(month) ? formatMonth(month) : "the selected month"}.</p></div>
+        <div><h1 className="page-title">Reports</h1><p className="mt-2 text-sm text-muted">Your income and spending for {isValidMonth(month) ? formatMonth(month) : "the selected month"}.</p></div>
         <div className="w-full min-w-0 sm:w-auto">
-          <label htmlFor="report-month" className="mb-2 block text-sm text-violet-200/70">Report Month</label>
-          <input id="report-month" type="month" className="glass-control w-full min-w-0 rounded-xl px-3 py-2" value={month} onChange={(event) => setMonth(event.target.value)} />
+          <label htmlFor="report-month" className="mb-2 block text-sm text-muted">Report Month</label>
+          <input id="report-month" type="month" className="control w-full min-w-0 rounded-xl px-3 py-2" value={month} onChange={(event) => setMonth(event.target.value)} />
         </div>
       </div>
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <SummaryCard title="Total Income" amount={totals.income} icon="fa-solid fa-arrow-trend-up" iconColor="text-emerald-400" />
-        <SummaryCard title="Total Expense" amount={totals.expense} icon="fa-solid fa-arrow-trend-down" iconColor="text-rose-400" />
-        <SummaryCard title="Net Balance" amount={totals.balance} icon="fa-solid fa-wallet" iconColor="text-brand" />
-        <SummaryCard title="Number of Transactions" amount={totals.count} monetary={false} icon="fa-solid fa-list" iconColor="text-violet-300" />
+        <SummaryCard title="Total Income" amount={totals.income} icon="fa-solid fa-arrow-trend-up" iconColor="text-success" />
+        <SummaryCard title="Total Expense" amount={totals.expense} icon="fa-solid fa-arrow-trend-down" iconColor="text-danger" />
+        <SummaryCard title="Net Balance" amount={totals.balance} icon="fa-solid fa-wallet" iconColor="text-ink" />
+        <SummaryCard title="Number of Transactions" amount={totals.count} monetary={false} icon="fa-solid fa-list" iconColor="text-muted" />
       </div>
       <div className="grid min-w-0 grid-cols-1 gap-x-6 lg:grid-cols-2">
         <IncomeExpenseChart income={totals.income} expense={totals.expense} count={totals.count} />

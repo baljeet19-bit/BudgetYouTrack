@@ -29,8 +29,8 @@ function Transaction({ transactions, categories, onSaveTransaction, onDeleteTran
 
   return (
     <main className="page-container">
-      <h1 className="text-2xl font-bold">Transactions</h1>
-      <p className="mt-2 text-sm text-violet-200/60">Track your income and expenses in one place.</p>
+      <h1 className="page-title">Transactions</h1>
+      <p className="mt-2 text-sm text-muted">Track your income and expenses in one place.</p>
       <AddTransaction
         key={editingTransaction?.id ?? "new-transaction"}
         categories={categories}
@@ -38,7 +38,7 @@ function Transaction({ transactions, categories, onSaveTransaction, onDeleteTran
         editingTrans={editingTransaction}
         onCancelEdit={() => setEditingTransaction(null)}
       />
-      <p role="status" className="mt-3 text-sm text-emerald-300">{message}</p>
+      <p role="status" className="mt-3 text-sm text-success">{message}</p>
       <TransactionList
         transactions={transactions}
         categories={categories}

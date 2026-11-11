@@ -10,12 +10,12 @@ import {
 import { expenseByCategory, formatCurrency, transactionTotals } from "../utils/finance.js";
 
 const COLORS = [
-  "#9f3e47",
-  "#3b82f6",
-  "#c084fc",
-  "#22d3ee",
-  "#a78bfa",
-  "#6366f1",
+  "#ffdc62",
+  "#363633",
+  "#9aa88e",
+  "#d6a77a",
+  "#8e9da9",
+  "#b49aa6",
 ];
 
 function ExpenseChart({ transactions, emptyDescription = "Add an expense to see its category breakdown." }) {
@@ -25,23 +25,20 @@ function ExpenseChart({ transactions, emptyDescription = "Add an expense to see 
 
   return (
     <section
-      className="glass-panel mt-8 min-w-0 overflow-hidden p-5 sm:p-6"
+      className="panel mt-8 min-w-0 overflow-hidden p-5 sm:p-6"
       aria-labelledby="expense-chart-heading"
     >
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="mb-1 text-xs font-medium tracking-[0.18em] text-violet-300/70 uppercase">
-            Spending breakdown
-          </p>
-          <h2 id="expense-chart-heading" className="text-xl font-bold">
+          <h2 id="expense-chart-heading" className="chart-heading">
             Expense by Category
           </h2>
         </div>
 
         {chartData.length > 0 && (
-          <div className="rounded-2xl border border-violet-300/15 bg-violet-400/10 px-4 py-2 text-right">
-            <p className="text-xs text-violet-200/60">Total expenses</p>
-            <p className="font-semibold text-violet-100 tabular-nums">
+          <div className="chart-total">
+            <p className="text-xs text-muted">Total expenses</p>
+            <p className="font-semibold text-ink tabular-nums">
               {formatCurrency(totalExpenses)}
             </p>
           </div>
@@ -49,18 +46,18 @@ function ExpenseChart({ transactions, emptyDescription = "Add an expense to see 
       </div>
 
       {chartData.length === 0 ? (
-        <div className="mt-6 flex min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-black/10 px-6 text-center">
-          <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-400/10 text-violet-300">
+        <div className="empty-state mt-6 flex min-h-64 flex-col items-center justify-center px-6 text-center">
+          <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-muted">
             <i className="fa-solid fa-chart-pie" aria-hidden="true"></i>
           </span>
-          <p className="font-medium text-violet-100">No expense data yet</p>
-          <p className="mt-1 text-sm text-violet-200/55">
+          <p className="font-medium text-ink">No expense data yet</p>
+          <p className="mt-1 text-sm text-muted">
             {emptyDescription}
           </p>
         </div>
       ) : (
         <div
-          className="mt-4 h-[300px] w-full sm:h-[360px]"
+          className="chart-viewport mt-4"
           role="img"
           aria-label={`Expense distribution across ${chartData.length} categories, totaling ${formatCurrency(totalExpenses)}`}
         >
@@ -76,7 +73,7 @@ function ExpenseChart({ transactions, emptyDescription = "Add an expense to see 
                 outerRadius="72%"
                 paddingAngle={4}
                 cornerRadius={6}
-                stroke="rgba(255, 255, 255, 0.16)"
+                stroke="#fffef8"
                 strokeWidth={1}
                 isAnimationActive={false}
               >
@@ -89,7 +86,7 @@ function ExpenseChart({ transactions, emptyDescription = "Add an expense to see 
                 <Label
                   value="Expenses"
                   position="center"
-                  fill="#ddd6fe"
+                  fill="#2e2e2c"
                   fontSize={13}
                 />
               </Pie>
@@ -100,13 +97,13 @@ function ExpenseChart({ transactions, emptyDescription = "Add an expense to see 
                   name,
                 ]}
                 contentStyle={{
-                  background: "rgba(15, 13, 25, 0.92)",
-                  border: "1px solid rgba(196, 181, 253, 0.25)",
+                  background: "#fffef8",
+                  border: "1px solid #deded4",
                   borderRadius: "14px",
-                  boxShadow: "0 16px 36px rgba(0, 0, 0, 0.35)",
-                  color: "#f4f1ff",
+                  boxShadow: "0 8px 24px rgb(46 46 44 / 12%)",
+                  color: "#2e2e2c",
                 }}
-                itemStyle={{ color: "#ddd6fe" }}
+                itemStyle={{ color: "#2e2e2c" }}
               />
 
               <Legend
@@ -114,7 +111,7 @@ function ExpenseChart({ transactions, emptyDescription = "Add an expense to see 
                 iconType="circle"
                 iconSize={9}
                 formatter={(value) => (
-                  <span className="break-all text-xs text-violet-200/70 sm:text-sm">
+                  <span className="break-all text-xs text-muted sm:text-sm">
                     {value}
                   </span>
                 )}

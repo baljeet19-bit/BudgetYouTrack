@@ -35,16 +35,16 @@ function Budgets({ categories, budgets, transactions, onSaveBudget, onDeleteBudg
 
   return (
     <main className="page-container">
-      <h1 className="text-2xl font-bold">Budgets</h1>
-      <p className="mt-2 text-sm text-violet-200/60">Set monthly limits and see your spending update as you track expenses.</p>
+      <h1 className="page-title">Budgets</h1>
+      <p className="mt-2 text-sm text-muted">Set monthly limits and see your spending update as you track expenses.</p>
       <BudgetForm key={editingBudget?.id ?? `new-${month}`} categories={categories} budgets={budgets} editingBudget={editingBudget} month={month} onSave={saveBudget} onCancel={() => setEditingBudget(null)} />
-      <p role="status" className="mt-3 text-sm text-emerald-300">{message}</p>
+      <p role="status" className="mt-3 text-sm text-success">{message}</p>
       <section className="mt-8" aria-label="Monthly Budgets">
         <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
-          <div><h2 className="text-xl font-bold">Monthly Budgets</h2><p className="mt-1 text-sm text-violet-200/60">{isValidMonth(month) ? formatMonth(month) : "Choose a month"}</p></div>
+          <div><h2 className="text-xl font-bold">Monthly Budgets</h2><p className="mt-1 text-sm text-muted">{isValidMonth(month) ? formatMonth(month) : "Choose a month"}</p></div>
           <div className="min-w-0 w-full sm:w-auto">
-            <label htmlFor="budgets-view-month" className="mb-2 block text-sm text-violet-200/70">View Month</label>
-            <input id="budgets-view-month" type="month" value={month} className="glass-control w-full min-w-0 rounded-xl px-3 py-2" onChange={(event) => { setMonth(event.target.value); setEditingBudget(null); setMessage(""); }} />
+            <label htmlFor="budgets-view-month" className="mb-2 block text-sm text-muted">View Month</label>
+            <input id="budgets-view-month" type="month" value={month} className="control w-full min-w-0 rounded-xl px-3 py-2" onChange={(event) => { setMonth(event.target.value); setEditingBudget(null); setMessage(""); }} />
           </div>
         </div>
         {visibleBudgets.length === 0 ? <EmptyState title={budgets.length === 0 ? "No budgets yet" : "No budgets for this month"} description="Add a category budget above, or choose a different month to view existing budgets." icon="fa-wallet" /> : (

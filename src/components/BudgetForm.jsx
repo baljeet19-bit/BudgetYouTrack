@@ -17,7 +17,7 @@ export default function BudgetForm({ categories, budgets, editingBudget, month, 
     id: `budget-${name}`, name, value: form[name], onChange: changeField,
     "aria-invalid": Boolean(errors[name]),
     "aria-describedby": errors[name] ? `budget-${name}-error` : undefined,
-    className: "glass-control w-full min-w-0 rounded-xl p-3",
+    className: "control w-full min-w-0 rounded-xl p-3",
   });
   const submit = (event) => {
     event.preventDefault();
@@ -30,14 +30,14 @@ export default function BudgetForm({ categories, budgets, editingBudget, month, 
   };
 
   return (
-    <form className="glass-panel mt-8 p-5 sm:p-6" onSubmit={submit} noValidate>
+    <form className="panel mt-8 p-5 sm:p-6" onSubmit={submit} noValidate>
       <h2 className="mb-5 text-xl font-bold">{editingBudget ? "Edit Budget" : "Add Budget"}</h2>
       <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         <div className="min-w-0">
           <label htmlFor="budget-category" className="mb-2 block font-medium">Category</label>
           <select {...fieldProps("category")} required><option value="">Select category</option>{categories.map((category) => <option key={category.id} value={category.name}>{category.name}</option>)}</select>
           <FieldError id="budget-category-error" message={errors.category} />
-          {categories.length === 0 && <p className="mt-2 text-sm text-violet-200/70">Add a category on the <Link to="/categories" className="text-violet-200 underline">Categories page</Link> first.</p>}
+          {categories.length === 0 && <p className="mt-2 text-sm text-muted">Add a category on the <Link to="/categories" className="text-muted underline">Categories page</Link> first.</p>}
         </div>
         <div className="min-w-0">
           <label htmlFor="budget-amount" className="mb-2 block font-medium">Monthly Amount (₹)</label>
@@ -52,8 +52,8 @@ export default function BudgetForm({ categories, budgets, editingBudget, month, 
       </div>
       <FieldError message={errors.duplicate} />
       <div className="mt-5 flex flex-wrap gap-3">
-        <button type="submit" className="glass-button rounded-xl px-5 py-3 font-medium"><i className={`fa-solid ${editingBudget ? "fa-check" : "fa-plus"} mr-2`} aria-hidden="true"></i>{editingBudget ? "Save Budget" : "Add Budget"}</button>
-        {editingBudget && <button type="button" className="glass-control rounded-xl px-5 py-3" onClick={onCancel}>Cancel</button>}
+        <button type="submit" className="primary-button rounded-xl px-5 py-3 font-medium"><i className={`fa-solid ${editingBudget ? "fa-check" : "fa-plus"} mr-2`} aria-hidden="true"></i>{editingBudget ? "Save Budget" : "Add Budget"}</button>
+        {editingBudget && <button type="button" className="control rounded-xl px-5 py-3" onClick={onCancel}>Cancel</button>}
       </div>
     </form>
   );

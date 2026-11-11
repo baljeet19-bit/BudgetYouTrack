@@ -1,21 +1,21 @@
 import { Link } from "react-router";
 
-const buttonStyle = "glass-control rounded-xl px-3 py-2 text-sm";
+const buttonStyle = "control rounded-xl px-3 py-2 text-sm";
 
 export default function DataNotices({ issue, dirty, undo, backupError, onRetry, onReload, onDownload, onKeep, onUndo, onDismiss }) {
   if (!issue && !undo && !backupError) return null;
   return (
-    <aside className="page-container space-y-3 pb-0" aria-label="Data notices">
+    <aside className="page-container data-notices space-y-3" aria-label="Data notices">
       {issue && (
-        <div className="glass-panel border-amber-400/40 p-4">
-          <p role="alert" className="text-sm text-amber-200">
+        <div className="panel notice-warning p-4">
+          <p role="alert" className="text-sm text-warning">
             {dirty && "Unsaved changes. "}
             {issue.kind === "conflict"
               ? "Saved data changed in another tab. Automatic saving is paused."
               : issue.error}
             {issue.kind === "invalid" && " Saved data is protected. Restore a backup or load samples from Data to replace it."}
           </p>
-          {issue.kind === "conflict" && issue.error && <p role="alert" className="mt-2 text-sm text-amber-200">{issue.error}</p>}
+          {issue.kind === "conflict" && issue.error && <p role="alert" className="mt-2 text-sm text-warning">{issue.error}</p>}
           <div className="mt-3 flex flex-wrap gap-2">
             {issue.kind === "conflict" ? (
               <>
@@ -33,10 +33,10 @@ export default function DataNotices({ issue, dirty, undo, backupError, onRetry, 
           </div>
         </div>
       )}
-      {backupError && <p role="alert" className="text-sm text-rose-300">{backupError}</p>}
+      {backupError && <p role="alert" className="text-sm text-danger">{backupError}</p>}
       {undo && (
-        <div className="glass-panel flex flex-wrap items-center gap-3 p-4">
-          <p role="status" className="text-sm text-emerald-300">{undo.collection === "transactions" ? "Transaction deleted." : "Budget deleted."}</p>
+        <div className="panel notice-undo flex flex-wrap items-center gap-3 p-4">
+          <p role="status" className="text-sm text-success">{undo.collection === "transactions" ? "Transaction deleted." : "Budget deleted."}</p>
           <button type="button" className={buttonStyle} onClick={onUndo}>Undo</button>
           <button type="button" className={buttonStyle} onClick={onDismiss} aria-label="Dismiss undo notice">Dismiss</button>
         </div>
