@@ -8,6 +8,7 @@ const navItems = [
   { label: "Categories", path: "/categories" },
   { label: "Budgets", path: "/budgets" },
   { label: "Reports", path: "/reports" },
+  { label: "Data", path: "/data" },
 ];
 
 const linkClasses =

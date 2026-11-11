@@ -43,7 +43,7 @@ test("month boundaries, newest-first ordering, and combined filters use calendar
 test("transaction validation requires every field and allows positive two-decimal amounts", () => {
   assert.deepEqual(validateTransaction(transaction(), categories), {});
   assert.deepEqual(Object.keys(validateTransaction({ title: " ", amount: 0, type: "bad", category: "Unknown", date: "" }, categories)).sort(), ["amount", "category", "date", "title", "type"]);
-  for (const amount of ["", -1, 0, Infinity, NaN, "invalid", 0.001]) assert.ok(validateTransaction(transaction({ amount }), categories).amount);
+  for (const amount of ["", -1, 0, Infinity, NaN, "invalid", 0.001, "1e-9"]) assert.ok(validateTransaction(transaction({ amount }), categories).amount);
   assert.deepEqual(validateTransaction(transaction({ amount: "0.01" }), categories), {});
 });
 
@@ -79,6 +79,8 @@ test("budget validation prevents duplicate category/month combinations and allow
   assert.ok(validateBudget(budget({ id: "b2" }), categories, [existing]).duplicate);
   assert.deepEqual(validateBudget(budget({ id: "b2", month: "2026-10" }), categories, [existing]), {});
   assert.deepEqual(validateBudget(budget({ id: "b2", category: "Work" }), categories, [existing]), {});
+  assert.ok(validateBudget(budget({ amount: 1e-9 }), categories, []).amount);
+  assert.deepEqual(validateBudget(budget({ amount: 0.01 }), categories, []), {});
   assert.deepEqual(Object.keys(validateBudget(budget({ category: "Unknown", amount: -1, month: "2026-13" }), categories, [])).sort(), ["amount", "category", "month"]);
 });
 
