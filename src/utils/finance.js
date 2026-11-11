@@ -90,8 +90,9 @@ export function budgetProgress(budget, transactions) {
 
 function amountError(amount) {
   const number = Number(amount);
-  if (amount === "" || !Number.isFinite(number) || number <= 0) return "Enter an amount greater than zero.";
-  if (!Number.isSafeInteger(toPaise(number)) || Math.abs(number * 100 - toPaise(number)) > 0.000001) {
+  const paise = toPaise(number);
+  if (!Number.isFinite(number) || paise < 1) return "Enter an amount of at least ₹0.01.";
+  if (!Number.isSafeInteger(paise) || Math.abs(number * 100 - paise) > 0.000001) {
     return "Enter an amount with at most two decimal places.";
   }
   return "";

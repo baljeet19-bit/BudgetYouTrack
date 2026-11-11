@@ -8,7 +8,7 @@ function Transaction({ transactions, categories, onSaveTransaction, onDeleteTran
 
   const deleteTransaction = (id) => {
     onDeleteTransaction(id);
-    setMessage("Transaction deleted.");
+    setMessage("");
     if (editingTransaction?.id === id) setEditingTransaction(null);
   };
 

@@ -3,8 +3,12 @@ import categories from "./categories.js";
 
 export function createInitialData() {
   return {
-    transactions: transactions.map((transaction) => ({ ...transaction })),
+    transactions: [],
     categories: categories.map((category) => ({ ...category })),
     budgets: [],
   };
+}
+
+export function createSampleData() {
+  return { ...createInitialData(), transactions: transactions.map((transaction) => ({ ...transaction })) };
 }

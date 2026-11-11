@@ -29,7 +29,7 @@ function Budgets({ categories, budgets, transactions, onSaveBudget, onDeleteBudg
 
   const deleteBudget = (id) => {
     onDeleteBudget(id);
-    setMessage("Budget deleted.");
+    setMessage("");
     if (editingBudget?.id === id) setEditingBudget(null);
   };
 
