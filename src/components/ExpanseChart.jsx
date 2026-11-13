@@ -12,12 +12,12 @@ import { Pagination } from "./Pagination.jsx";
 import { usePagination } from "./usePagination.js";
 
 const COLORS = [
-  "#ffdc62",
-  "#363633",
-  "#9aa88e",
-  "#d6a77a",
-  "#8e9da9",
-  "#b49aa6",
+  "var(--chart-clay)",
+  "var(--chart-sage)",
+  "var(--chart-ochre)",
+  "var(--chart-stone)",
+  "var(--chart-rose)",
+  "var(--chart-olive)",
 ];
 
 function ExpenseChart({ transactions, period, emptyDescription = "Add an expense to see its category breakdown." }) {
@@ -73,7 +73,7 @@ function ExpenseChart({ transactions, period, emptyDescription = "Add an expense
                 outerRadius="72%"
                 paddingAngle={4}
                 cornerRadius={6}
-                stroke="#fffef8"
+                stroke="var(--color-surface)"
                 strokeWidth={1}
                 isAnimationActive={false}
               >
@@ -86,7 +86,7 @@ function ExpenseChart({ transactions, period, emptyDescription = "Add an expense
                 <Label
                   value="Expenses"
                   position="center"
-                  fill="#2e2e2c"
+                  fill="var(--color-ink)"
                   fontSize={13}
                 />
               </Pie>
@@ -96,15 +96,9 @@ function ExpenseChart({ transactions, period, emptyDescription = "Add an expense
                   formatCurrency(Number(value)),
                   name,
                 ]}
-                contentStyle={{
-                  background: "#fffef8",
-                  border: "1px solid #deded4",
-                  borderRadius: "14px",
-                  boxShadow: "0 8px 24px rgb(46 46 44 / 12%)",
-                  color: "#2e2e2c",
-                }}
+                contentStyle={{ background: "var(--color-canvas)", border: "1px solid var(--color-line)", borderRadius: 12, boxShadow: "var(--panel-shadow)" }}
                 wrapperStyle={{ maxWidth: "100%" }}
-                itemStyle={{ color: "#2e2e2c", whiteSpace: "normal", overflowWrap: "anywhere" }}
+                itemStyle={{ color: "var(--color-ink)", whiteSpace: "normal", overflowWrap: "anywhere" }}
               />
             </PieChart>
           </ResponsiveContainer>

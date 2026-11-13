@@ -23,17 +23,17 @@ function TransactionList({ transactions, categories = [], onDeleteTransaction, o
   return (
     <section className="transaction-panel panel text-ink" aria-label={readOnly ? "Recent Transactions" : "All Transactions"}>
       <div className="panel-padding flex flex-wrap items-center justify-between gap-2 border-b border-line">
-        <h2 className="text-xl font-bold">{readOnly ? "Recent Transactions" : "All Transactions"}</h2>
-        {readOnly ? <Link to="/transaction" className="control rounded-xl px-4 py-2 text-sm font-medium">View All <i className="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i></Link> : (
+        <h2 className="text-xl font-semibold">{readOnly ? "Recent Transactions" : "All Transactions"}</h2>
+        {readOnly ? <Link to="/transaction" className="control px-4 py-2 text-sm font-semibold">View All <i className="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i></Link> : (
           <div className="transaction-filters grid w-full min-w-0 grid-cols-1 gap-2 min-[480px]:grid-cols-3">
-            <select aria-label="Filter transactions by type" className="control w-full min-w-0 rounded-xl px-3 py-2 text-sm" onChange={(event) => setFilter(event.target.value)} value={filter}>
+            <select aria-label="Filter transactions by type" className="control w-full min-w-0 px-3 py-2 text-sm" onChange={(event) => setFilter(event.target.value)} value={filter}>
               <option value="all">All</option><option value="income">Income</option><option value="expense">Expense</option>
             </select>
-            <select aria-label="Filter transactions by category" value={selectedCategory?.id ?? ""} onChange={(event) => setCategoryFilter(event.target.value)} className="control w-full min-w-0 rounded-xl px-3 py-2 text-sm">
+            <select aria-label="Filter transactions by category" value={selectedCategory?.id ?? ""} onChange={(event) => setCategoryFilter(event.target.value)} className="control w-full min-w-0 px-3 py-2 text-sm">
               <option value="">All Categories</option>
               {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
             </select>
-            <select aria-label="Filter transactions by month" value={selectedMonth} onChange={(event) => setMonthFilter(event.target.value)} className="control w-full min-w-0 rounded-xl px-3 py-2 text-sm">
+            <select aria-label="Filter transactions by month" value={selectedMonth} onChange={(event) => setMonthFilter(event.target.value)} className="control w-full min-w-0 px-3 py-2 text-sm">
               <option value="all">All Months</option>
               {months.map((month) => <option key={month} value={month}>{formatMonth(month)}</option>)}
             </select>
@@ -44,11 +44,11 @@ function TransactionList({ transactions, categories = [], onDeleteTransaction, o
         title={transactions.length === 0 ? "No transactions yet" : "No transactions match your filters"}
         description={transactions.length === 0 ? "Add your first income or expense to start tracking." : "Try another type, category, or month."}
       >
-        {!readOnly && transactions.length > 0 && <button type="button" className="control rounded-xl px-4 py-2 text-sm" onClick={() => { setFilter("all"); setCategoryFilter(""); setMonthFilter("all"); }}>Clear filters</button>}
+        {!readOnly && transactions.length > 0 && <button type="button" className="control px-4 py-2 text-sm" onClick={() => { setFilter("all"); setCategoryFilter(""); setMonthFilter("all"); }}>Clear filters</button>}
       </EmptyState></div> : <div className="divide-y divide-line">
         {itemsOnPage.map((transaction) => (
           <div key={transaction.id} className={`transaction-row ${readOnly ? "transaction-row-readonly" : "transaction-row-editable"}`}>
-            <div className="min-w-0"><h3 className="break-words font-medium">{transaction.title}</h3><p className="break-words text-sm text-muted">{transaction.category}</p></div>
+            <div className="min-w-0"><h3 className="break-words font-semibold">{transaction.title}</h3><p className="break-words text-sm text-muted">{transaction.category}</p></div>
             <div className="min-w-0 text-right">
               <p className={`break-words font-semibold tabular-nums ${transaction.type === "income" ? "text-success" : "text-danger"}`}>{transaction.type === "income" ? "+" : "−"}{formatCurrency(transaction.amount)}</p>
               <span className="text-xs capitalize text-muted">{transaction.type}</span>

@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-const buttonStyle = "control rounded-xl px-3 py-2 text-sm";
+const buttonStyle = "control px-3 py-2 text-sm";
 
 export default function DataNotices({ issue, dirty, undo, backupError, onRetry, onReload, onDownload, onKeep, onUndo, onDismiss }) {
   if (!issue && !undo && !backupError) return null;

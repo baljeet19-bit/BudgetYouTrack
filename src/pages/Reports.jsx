@@ -15,10 +15,10 @@ function Reports({ transactions }) {
         <div><h1 className="page-title">Reports</h1><p className="mt-2 text-sm text-muted">Your income and spending for {isValidMonth(month) ? formatMonth(month) : "the selected month"}.</p></div>
         <div className="w-full min-w-0 sm:w-auto">
           <label htmlFor="report-month" className="mb-1 block text-sm text-muted">Report Month</label>
-          <input id="report-month" type="month" className="control w-full min-w-0 rounded-xl px-3 py-2" value={month} onChange={(event) => setMonth(event.target.value)} />
+          <input id="report-month" type="month" className="control w-full min-w-0 px-3 py-2" value={month} onChange={(event) => setMonth(event.target.value)} />
         </div>
       </div>
-      <div className="section-gap grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-4">
+      <div className="section-gap grid grid-cols-1 gap-(--page-space) min-[480px]:grid-cols-2 lg:grid-cols-4">
         <SummaryCard title="Total Income" amount={totals.income} icon="fa-solid fa-arrow-trend-up" iconColor="text-success" />
         <SummaryCard title="Total Expense" amount={totals.expense} icon="fa-solid fa-arrow-trend-down" iconColor="text-danger" />
         <SummaryCard title="Net Balance" amount={totals.balance} icon="fa-solid fa-wallet" iconColor="text-ink" />

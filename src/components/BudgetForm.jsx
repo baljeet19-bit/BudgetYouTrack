@@ -17,7 +17,7 @@ export default function BudgetForm({ categories, budgets, editingBudget, month, 
     id: `budget-${name}`, name, value: form[name], onChange: changeField,
     "aria-invalid": Boolean(errors[name]),
     "aria-describedby": errors[name] ? `budget-${name}-error` : undefined,
-    className: "control w-full min-w-0 rounded-xl px-3 py-2",
+    className: "control w-full min-w-0 px-3 py-2",
   });
   const submit = (event) => {
     event.preventDefault();
@@ -31,29 +31,29 @@ export default function BudgetForm({ categories, budgets, editingBudget, month, 
 
   return (
     <form className="panel panel-padding" onSubmit={submit} noValidate>
-      <h2 className="mb-3 text-xl font-bold">{editingBudget ? "Edit Budget" : "Add Budget"}</h2>
+      <h2 className="mb-3 text-xl font-semibold">{editingBudget ? "Edit Budget" : "Add Budget"}</h2>
       <div className="grid grid-cols-1 gap-2 md:max-xl:grid-cols-3">
         <div className="min-w-0">
-          <label htmlFor="budget-category" className="mb-1 block font-medium">Category</label>
+          <label htmlFor="budget-category" className="mb-1 block font-semibold">Category</label>
           <select {...fieldProps("category")} required><option value="">Select category</option>{categories.map((category) => <option key={category.id} value={category.name}>{category.name}</option>)}</select>
           <FieldError id="budget-category-error" message={errors.category} />
-          {categories.length === 0 && <p className="mt-2 text-sm text-muted">Add a category on the <Link to="/categories" className="text-muted underline">Categories page</Link> first.</p>}
+          {categories.length === 0 && <p className="mt-2 text-sm text-muted">Add a category on the <Link to="/categories" className="text-brand underline">Categories page</Link> first.</p>}
         </div>
         <div className="min-w-0">
-          <label htmlFor="budget-amount" className="mb-1 block font-medium">Monthly Amount (₹)</label>
+          <label htmlFor="budget-amount" className="mb-1 block font-semibold">Monthly Amount (₹)</label>
           <input {...fieldProps("amount")} type="number" min="0.01" step="0.01" placeholder="e.g. 10000" required />
           <FieldError id="budget-amount-error" message={errors.amount} />
         </div>
         <div className="min-w-0">
-          <label htmlFor="budget-month" className="mb-1 block font-medium">Budget Month</label>
+          <label htmlFor="budget-month" className="mb-1 block font-semibold">Budget Month</label>
           <input {...fieldProps("month")} type="month" required />
           <FieldError id="budget-month-error" message={errors.month} />
         </div>
       </div>
       <FieldError message={errors.duplicate} />
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="submit" className="primary-button rounded-xl px-4 py-2 font-medium"><i className={`fa-solid ${editingBudget ? "fa-check" : "fa-plus"} mr-2`} aria-hidden="true"></i>{editingBudget ? "Save Budget" : "Add Budget"}</button>
-        {editingBudget && <button type="button" className="control rounded-xl px-4 py-2" onClick={onCancel}>Cancel</button>}
+        <button type="submit" className="primary-button px-4 py-2 font-semibold"><i className={`fa-solid ${editingBudget ? "fa-check" : "fa-plus"} mr-2`} aria-hidden="true"></i>{editingBudget ? "Save Budget" : "Add Budget"}</button>
+        {editingBudget && <button type="button" className="control px-4 py-2" onClick={onCancel}>Cancel</button>}
       </div>
     </form>
   );

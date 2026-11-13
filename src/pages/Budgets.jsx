@@ -47,14 +47,14 @@ function Budgets({ categories, budgets, transactions, onSaveBudget, onDeleteBudg
         </div>
         <section aria-label="Monthly Budgets">
           <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
-            <div><h2 className="text-xl font-bold">Monthly Budgets</h2><p className="mt-1 text-sm text-muted">{isValidMonth(month) ? formatMonth(month) : "Choose a month"}</p></div>
+            <div><h2 className="text-xl font-semibold">Monthly Budgets</h2><p className="mt-1 text-sm text-muted">{isValidMonth(month) ? formatMonth(month) : "Choose a month"}</p></div>
             <div className="min-w-0 w-full sm:w-auto">
               <label htmlFor="budgets-view-month" className="mb-1 block text-sm text-muted">View Month</label>
-              <input id="budgets-view-month" type="month" value={month} className="control w-full min-w-0 rounded-xl px-3 py-2" onChange={(event) => { setMonth(event.target.value); setEditingBudget(null); setMessage(""); }} />
+              <input id="budgets-view-month" type="month" value={month} className="control w-full min-w-0 px-3 py-2" onChange={(event) => { setMonth(event.target.value); setEditingBudget(null); setMessage(""); }} />
             </div>
           </div>
           {visibleBudgets.length === 0 ? <EmptyState title={budgets.length === 0 ? "No budgets yet" : "No budgets for this month"} description="Add a category budget above, or choose a different month to view existing budgets." icon="fa-wallet" /> : (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{itemsOnPage.map((budget) => <BudgetCard key={budget.id} budget={budget} transactions={transactions} onEdit={editBudget} onDelete={deleteBudget} />)}</div>
+            <div className="grid grid-cols-1 gap-(--page-space) sm:grid-cols-2">{itemsOnPage.map((budget) => <BudgetCard key={budget.id} budget={budget} transactions={transactions} onEdit={editBudget} onDelete={deleteBudget} />)}</div>
           )}
           <Pagination label="Monthly budgets pagination" {...pagination} />
         </section>

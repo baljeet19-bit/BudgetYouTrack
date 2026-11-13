@@ -42,20 +42,20 @@ export default function Data({ onDownload, onRestore, onLoadSamples }) {
 
       <div className="management-grid data-grid">
         <section className="panel panel-padding" aria-labelledby="backup-heading">
-          <h2 id="backup-heading" className="text-xl font-bold">Backup and restore</h2>
+          <h2 id="backup-heading" className="text-xl font-semibold">Backup and restore</h2>
           <p className="mt-2 text-sm text-muted">Backup files contain your financial data. Keep them somewhere you trust.</p>
-          <button type="button" className="primary-button mt-3 rounded-xl px-4 py-2" onClick={onDownload}>Download backup</button>
+          <button type="button" className="primary-button mt-3 px-4 py-2" onClick={onDownload}>Download backup</button>
 
-          <label className="mt-3 block font-medium" htmlFor="backup-file">Restore backup</label>
-          <input id="backup-file" className="control mt-2 block w-full max-w-md rounded-xl p-2" type="file" accept=".json,application/json" onChange={readBackup} disabled={reading} />
+          <label className="mt-3 block font-semibold" htmlFor="backup-file">Restore backup</label>
+          <input id="backup-file" className="control mt-2 block w-full max-w-md p-2" type="file" accept=".json,application/json" onChange={readBackup} disabled={reading} />
           <FieldError message={error} />
           {pending && (
             <div className="mt-3 rounded-xl border border-line p-4" role="group" aria-label="Confirm backup restore">
               <p>This backup contains {count(pending.transactions, "transaction")}, {pending.categories.length} {pending.categories.length === 1 ? "category" : "categories"}, and {count(pending.budgets, "budget")}.</p>
               <p className="mt-2 text-sm text-muted">Restoring replaces your current records. Download a backup first if you want to keep them.</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <button type="button" className="primary-button rounded-xl px-4 py-2" onClick={restore}>Replace current data</button>
-                <button type="button" className="control rounded-xl px-4 py-2" onClick={() => setPending(null)}>Cancel</button>
+                <button type="button" className="danger-button px-4 py-2" onClick={restore}>Replace current data</button>
+                <button type="button" className="control px-4 py-2" onClick={() => setPending(null)}>Cancel</button>
               </div>
             </div>
           )}
@@ -63,9 +63,9 @@ export default function Data({ onDownload, onRestore, onLoadSamples }) {
         </section>
 
         <section className="panel panel-padding" aria-labelledby="sample-heading">
-          <h2 id="sample-heading" className="text-xl font-bold">Sample data</h2>
+          <h2 id="sample-heading" className="text-xl font-semibold">Sample data</h2>
           <p className="mt-2 text-sm text-muted">Sample transactions are dated September 2026. Select that month in Reports to see them. Loading samples replaces your current records.</p>
-          <button type="button" className="control mt-3 rounded-xl px-4 py-2" onClick={() => {
+          <button type="button" className="control mt-3 px-4 py-2" onClick={() => {
             if (!onLoadSamples()) return;
             setPending(null);
             setError("");

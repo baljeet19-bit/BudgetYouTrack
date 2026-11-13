@@ -14,7 +14,7 @@ function Dashboard({ transactions, onLoadSamples }) {
           <p className="mt-2 text-sm text-muted">A clear view of your money across all transactions.</p>
         </div>
         {transactions.length === 0 && (
-          <button type="button" className="control rounded-xl px-4 py-2 text-sm" onClick={onLoadSamples}>Try sample data</button>
+          <button type="button" className="control px-4 py-2 text-sm" onClick={onLoadSamples}>Try sample data</button>
         )}
       </div>
       <div className="dashboard-metrics">

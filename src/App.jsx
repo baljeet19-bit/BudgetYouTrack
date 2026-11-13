@@ -65,44 +65,46 @@ export default function App() {
   return (
     <div className="app-shell">
       <Navbar />
-      <DataNotices
-        issue={issue}
-        dirty={dirty}
-        undo={undo}
-        backupError={backupError}
-        onRetry={retry}
-        onReload={reloadSaved}
-        onDownload={exportData}
-        onKeep={() => { if (exportData()) keepCurrent(); }}
-        onUndo={() => commit(restoreRecord(data, undo))}
-        onDismiss={dismissUndo}
-      />
-      <Routes>
-        <Route
-          path="/"
-          element={
-            <Dashboard transactions={transactions} onLoadSamples={loadSamples} />
-          }
+      <div className="app-content">
+        <DataNotices
+          issue={issue}
+          dirty={dirty}
+          undo={undo}
+          backupError={backupError}
+          onRetry={retry}
+          onReload={reloadSaved}
+          onDownload={exportData}
+          onKeep={() => { if (exportData()) keepCurrent(); }}
+          onUndo={() => commit(restoreRecord(data, undo))}
+          onDismiss={dismissUndo}
         />
-        <Route
-          path="/transaction"
-          element={
-            <Transaction
-              key={revision}
-              transactions={transactions}
-              categories={categories}
-              onSaveTransaction={(record) => saveRecord("transactions", record)}
-              onDeleteTransaction={(id) => deleteRecord("transactions", id)}
-            />
-          }
-        />
-        <Route path="/transactions" element={<Navigate to="/transaction" replace />} />
-        <Route path="/categories" element={<Categories key={revision} categories={categories} onSaveCategory={saveCategory} onDeleteCategory={deleteCategory} />} />
-        <Route path="/budgets" element={<Budgets key={revision} categories={categories} budgets={budgets} transactions={transactions} onSaveBudget={(record) => saveRecord("budgets", record)} onDeleteBudget={(id) => deleteRecord("budgets", id)} />} />
-        <Route path="/reports" element={<Reports transactions={transactions} />} />
-        <Route path="/data" element={<Data onDownload={exportData} onRestore={(restored) => commit(restored, { replace: true })} onLoadSamples={loadSamples} />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Dashboard transactions={transactions} onLoadSamples={loadSamples} />
+            }
+          />
+          <Route
+            path="/transaction"
+            element={
+              <Transaction
+                key={revision}
+                transactions={transactions}
+                categories={categories}
+                onSaveTransaction={(record) => saveRecord("transactions", record)}
+                onDeleteTransaction={(id) => deleteRecord("transactions", id)}
+              />
+            }
+          />
+          <Route path="/transactions" element={<Navigate to="/transaction" replace />} />
+          <Route path="/categories" element={<Categories key={revision} categories={categories} onSaveCategory={saveCategory} onDeleteCategory={deleteCategory} />} />
+          <Route path="/budgets" element={<Budgets key={revision} categories={categories} budgets={budgets} transactions={transactions} onSaveBudget={(record) => saveRecord("budgets", record)} onDeleteBudget={(id) => deleteRecord("budgets", id)} />} />
+          <Route path="/reports" element={<Reports transactions={transactions} />} />
+          <Route path="/data" element={<Data onDownload={exportData} onRestore={(restored) => commit(restored, { replace: true })} onLoadSamples={loadSamples} />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </div>
     </div>
   );
 }
