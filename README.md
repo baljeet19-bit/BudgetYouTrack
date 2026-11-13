@@ -1,6 +1,6 @@
 # BudgetYouTrack
 
-A React + Vite expense tracker written in JavaScript, with Tailwind CSS, React Router, Recharts, and Font Awesome. The existing dark glass design uses burgundy primary accents and purple/blue background glows.
+A React + Vite expense tracker written in JavaScript, with Tailwind CSS, React Router, Recharts, and Font Awesome. The responsive interface uses cream and white cards, charcoal text, soft yellow accents, and DM Sans typography inside a rounded dashboard container.
 
 ## Run and verify
 
