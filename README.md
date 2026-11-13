@@ -1,11 +1,15 @@
 # BudgetYouTrack
 
-A React + Vite expense tracker written in JavaScript, with Tailwind CSS, React Router, Recharts, and Font Awesome. The responsive interface uses cream and white cards, charcoal text, soft yellow accents, and DM Sans typography inside a rounded dashboard container.
+A React + Vite expense tracker written in JavaScript, with Tailwind CSS, React Router, Recharts, and Font Awesome.
+
+- `frontend/` contains the React app, static assets, build configuration, and tests.
+- `backend/` is reserved for the server. The app currently saves data in the browser.
 
 ## Run and verify
 
 ```sh
-npm install
+cd frontend
+npm ci
 npm run dev
 npm run test
 npm run lint
@@ -29,7 +33,7 @@ The focused tests use Node's built-in test runner, so no testing dependency is r
 
 ## Browser storage and backups
 
-`App.jsx` owns one data object containing `transactions`, `categories`, and `budgets`. Pages receive this data and mutation callbacks through props. Form values, filters, and edit selections stay local to their components. Totals, chart data, and budget progress are derived by the shared helpers in `src/utils/finance.js`; monetary calculations sum integer paise.
+`frontend/src/App.jsx` owns one data object containing `transactions`, `categories`, and `budgets`. Pages receive this data and mutation callbacks through props. Form values, filters, and edit selections stay local to their components. The shared helpers in `frontend/src/utils/finance.js` derive totals, chart data, and budget progress. Monetary calculations sum integer paise.
 
 Transaction and budget category references remain category names. Renaming a category updates linked transactions and budgets atomically. Deleting a category is blocked while either collection references it. Budgets are unique by category and calendar month. Usage below 70% is normal, 70–100% warns, and above 100% is exceeded; the progress bar caps at 100% while showing actual usage and negative remaining amounts.
 

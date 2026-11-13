@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  budgetProgress, categoryInUse, currentMonth, expenseByCategory, filterTransactions,
-  formatCurrency, isValidDate, isValidMonth, renameCategory, sortTransactions,
+  budgetProgress, budgetsToWatch, categoryInUse, currentMonth, expenseByCategory, filterTransactions,
+  formatCurrency, isValidDate, isValidMonth, monthlyCashFlow, monthlySpendingTrend, renameCategory, sortTransactions,
   transactionTotals, transactionsForMonth, validateBudget, validateCategory, validateTransaction,
 } from "../src/utils/finance.js";
 
@@ -84,6 +84,45 @@ test("budget validation prevents duplicate category/month combinations and allow
   assert.deepEqual(Object.keys(validateBudget(budget({ category: "Unknown", amount: -1, month: "2026-13" }), categories, [])).sort(), ["amount", "category", "month"]);
 });
 
+test("monthly cash flow includes income, negative net months, and zero-activity months", () => {
+  const transactions = [
+    transaction({ amount: 0.3, date: "2026-12-31", type: "income" }),
+    transaction({ amount: 0.1, date: "2026-12-31" }),
+    transaction({ amount: 0.2, date: "2026-12-31" }),
+    transaction({ amount: 12, date: "2027-01-01" }),
+    transaction({ amount: 25, date: "2027-03-01", type: "income" }),
+    transaction({ amount: 100, date: "2026-09-30", type: "income" }),
+  ];
+  assert.deepEqual(monthlyCashFlow(transactions), [
+    { month: "2026-10", income: 0, expense: 0, net: 0 },
+    { month: "2026-11", income: 0, expense: 0, net: 0 },
+    { month: "2026-12", income: 0.3, expense: 0.3, net: 0 },
+    { month: "2027-01", income: 0, expense: 12, net: -12 },
+    { month: "2027-02", income: 0, expense: 0, net: 0 },
+    { month: "2027-03", income: 25, expense: 0, net: 25 },
+  ]);
+  assert.deepEqual(monthlyCashFlow([]), []);
+});
+
+test("spending trend spans six calendar months, fills gaps, and sums only expenses", () => {
+  const transactions = [
+    transaction({ amount: 0.1, date: "2027-02-02" }),
+    transaction({ amount: 0.2, date: "2027-02-14" }),
+    transaction({ amount: 25, date: "2026-12-31" }),
+    transaction({ amount: 55, date: "2026-08-31" }),
+    transaction({ amount: 500, date: "2027-03-01", type: "income" }),
+  ];
+  assert.deepEqual(monthlySpendingTrend(transactions), [
+    { month: "2026-09", amount: 0 },
+    { month: "2026-10", amount: 0 },
+    { month: "2026-11", amount: 0 },
+    { month: "2026-12", amount: 25 },
+    { month: "2027-01", amount: 0 },
+    { month: "2027-02", amount: 0.3 },
+  ]);
+  assert.deepEqual(monthlySpendingTrend([transactions.at(-1)]), []);
+});
+
 test("budget progress counts only matching expenses and preserves negative remaining amounts", () => {
   const transactions = [transaction({ amount: 65 }), transaction({ id: "t2", amount: 20, type: "income" }), transaction({ id: "t3", amount: 100, date: "2026-10-01" }), transaction({ id: "t4", amount: 200, category: "Work" })];
   assert.deepEqual(budgetProgress(budget(), transactions), { spent: 65, remaining: 35, percentage: 65, barPercentage: 65, status: "normal" });
@@ -95,4 +134,28 @@ test("budget progress counts only matching expenses and preserves negative remai
   assert.equal(exceeded.barPercentage, 100);
   assert.ok(exceeded.percentage > 100);
   assert.equal(budgetProgress(budget(), []).percentage, 0);
+});
+
+test("Budget Watch ranks up to three current-month budgets by usage, including overspending", () => {
+  const budgets = [
+    budget({ id: "travel", category: "Travel", amount: 500 }),
+    budget({ id: "work", category: "Work", amount: 50 }),
+    budget({ id: "old", category: "Food", month: "2026-08", amount: 10 }),
+    budget(),
+    budget({ id: "rent", category: "Rent" }),
+  ];
+  const transactions = [
+    transaction({ amount: 80 }),
+    transaction({ id: "t2", category: "Work", amount: 65 }),
+    transaction({ id: "t3", category: "Travel", amount: 200 }),
+    transaction({ id: "t4", amount: 60, type: "income" }),
+    transaction({ id: "t5", amount: 100, date: "2026-08-31" }),
+  ];
+
+  const entries = budgetsToWatch(budgets, transactions, "2026-09");
+  assert.deepEqual(entries.map(({ budget: item, remaining }) => [item.category, remaining]), [
+    ["Work", -15], ["Food", 20], ["Travel", 300],
+  ]);
+  assert.equal(entries[0].status, "exceeded");
+  assert.deepEqual(budgetsToWatch(budgets, transactions, "2026-10"), []);
 });

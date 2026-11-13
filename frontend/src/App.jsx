@@ -82,7 +82,7 @@ export default function App() {
           <Route
             path="/"
             element={
-              <Dashboard transactions={transactions} onLoadSamples={loadSamples} />
+              <Dashboard transactions={transactions} budgets={budgets} onLoadSamples={loadSamples} />
             }
           />
           <Route

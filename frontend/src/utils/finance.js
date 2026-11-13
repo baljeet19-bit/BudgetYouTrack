@@ -73,6 +73,35 @@ export function expenseByCategory(transactions) {
     .sort((a, b) => b.value - a.value || a.name.localeCompare(b.name));
 }
 
+export function monthlyCashFlow(transactions) {
+  const totals = new Map();
+  let latestMonth = 0;
+
+  for (const transaction of transactions) {
+    const [year, month] = transaction.date.slice(0, 7).split("-").map(Number);
+    const monthIndex = year * 12 + month - 1;
+    latestMonth = Math.max(latestMonth, monthIndex);
+    const amounts = totals.get(monthIndex) ?? { income: 0, expense: 0 };
+    amounts[transaction.type] += toPaise(transaction.amount);
+    totals.set(monthIndex, amounts);
+  }
+
+  if (totals.size === 0) return [];
+  const start = Math.max(12, latestMonth - 5);
+  return Array.from({ length: latestMonth - start + 1 }, (_, offset) => {
+    const index = start + offset;
+    const year = String(Math.floor(index / 12)).padStart(4, "0");
+    const month = String(index % 12 + 1).padStart(2, "0");
+    const { income, expense } = totals.get(index) ?? { income: 0, expense: 0 };
+    return { month: `${year}-${month}`, income: income / 100, expense: expense / 100, net: (income - expense) / 100 };
+  });
+}
+
+export function monthlySpendingTrend(transactions) {
+  return monthlyCashFlow(transactions.filter((transaction) => transaction.type === "expense"))
+    .map(({ month, expense }) => ({ month, amount: expense }));
+}
+
 export function budgetProgress(budget, transactions) {
   const spentPaise = transactionsForMonth(transactions, budget.month)
     .filter((transaction) => transaction.type === "expense" && transaction.category === budget.category)
@@ -86,6 +115,14 @@ export function budgetProgress(budget, transactions) {
     barPercentage: Math.min(percentage, 100),
     status: percentage > 100 ? "exceeded" : percentage >= 70 ? "warning" : "normal",
   };
+}
+
+export function budgetsToWatch(budgets, transactions, month) {
+  return budgets
+    .filter((budget) => budget.month === month)
+    .map((budget) => ({ budget, ...budgetProgress(budget, transactions) }))
+    .sort((a, b) => b.percentage - a.percentage || a.budget.category.localeCompare(b.budget.category))
+    .slice(0, 3);
 }
 
 function amountError(amount) {

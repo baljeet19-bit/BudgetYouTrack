@@ -20,7 +20,7 @@ const COLORS = [
   "var(--chart-olive)",
 ];
 
-function ExpenseChart({ transactions, period, emptyDescription = "Add an expense to see its category breakdown." }) {
+function ExpenseChart({ transactions, period, embedded = false, emptyDescription = "Add an expense to see its category breakdown." }) {
   const chartData = expenseByCategory(transactions).map((entry, index) => ({
     ...entry,
     color: COLORS[index % COLORS.length],
@@ -31,7 +31,7 @@ function ExpenseChart({ transactions, period, emptyDescription = "Add an expense
 
   return (
     <section
-      className="panel panel-padding"
+      className={embedded ? undefined : "panel panel-padding"}
       aria-labelledby="expense-chart-heading"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">

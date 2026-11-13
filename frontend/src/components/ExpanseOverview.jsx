@@ -3,12 +3,12 @@ import EmptyState from "./EmptyState.jsx";
 import { Pagination } from "./Pagination.jsx";
 import { usePagination } from "./usePagination.js";
 
-const ExpanseOverview = ({ transactions, period }) => {
+const ExpanseOverview = ({ transactions, period, className = "panel panel-padding" }) => {
   const categories = expenseByCategory(transactions);
   const total = transactionTotals(transactions).expense;
   const { itemsOnPage, ...pagination } = usePagination(categories, 5, period);
   return (
-    <section className="panel panel-padding" aria-label="Expense Overview">
+    <section className={className} aria-label="Expense Overview">
       <h2 className="mb-3 text-xl font-semibold">Expense Overview</h2>
       {categories.length === 0 ? <EmptyState title="No category spending yet" description="Expenses appear here as you add them." icon="fa-chart-simple" /> : (
         <div className="space-y-3">
