@@ -7,7 +7,7 @@ export default function DataNotices({ issue, dirty, undo, backupError, onRetry, 
   return (
     <aside className="page-container data-notices space-y-3" aria-label="Data notices">
       {issue && (
-        <div className="panel notice-warning p-4">
+        <div className="panel notice-warning panel-padding">
           <p role="alert" className="text-sm text-warning">
             {dirty && "Unsaved changes. "}
             {issue.kind === "conflict"
@@ -35,7 +35,7 @@ export default function DataNotices({ issue, dirty, undo, backupError, onRetry, 
       )}
       {backupError && <p role="alert" className="text-sm text-danger">{backupError}</p>}
       {undo && (
-        <div className="panel notice-undo flex flex-wrap items-center gap-3 p-4">
+        <div className="panel notice-undo panel-padding flex flex-wrap items-center gap-2">
           <p role="status" className="text-sm text-success">{undo.collection === "transactions" ? "Transaction deleted." : "Budget deleted."}</p>
           <button type="button" className={buttonStyle} onClick={onUndo}>Undo</button>
           <button type="button" className={buttonStyle} onClick={onDismiss} aria-label="Dismiss undo notice">Dismiss</button>

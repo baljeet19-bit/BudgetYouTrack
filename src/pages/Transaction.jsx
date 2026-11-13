@@ -31,20 +31,24 @@ function Transaction({ transactions, categories, onSaveTransaction, onDeleteTran
     <main className="page-container">
       <h1 className="page-title">Transactions</h1>
       <p className="mt-2 text-sm text-muted">Track your income and expenses in one place.</p>
-      <AddTransaction
-        key={editingTransaction?.id ?? "new-transaction"}
-        categories={categories}
-        onSaveTransaction={saveTransaction}
-        editingTrans={editingTransaction}
-        onCancelEdit={() => setEditingTransaction(null)}
-      />
-      <p role="status" className="mt-3 text-sm text-success">{message}</p>
-      <TransactionList
-        transactions={transactions}
-        categories={categories}
-        onDeleteTransaction={deleteTransaction}
-        onEditTransaction={editTransaction}
-      />
+      <div className="management-grid">
+        <div>
+          <AddTransaction
+            key={editingTransaction?.id ?? "new-transaction"}
+            categories={categories}
+            onSaveTransaction={saveTransaction}
+            editingTrans={editingTransaction}
+            onCancelEdit={() => setEditingTransaction(null)}
+          />
+          <p role="status" className="mt-2 text-sm text-success">{message}</p>
+        </div>
+        <TransactionList
+          transactions={transactions}
+          categories={categories}
+          onDeleteTransaction={deleteTransaction}
+          onEditTransaction={editTransaction}
+        />
+      </div>
     </main>
   );
 }

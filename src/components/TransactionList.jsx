@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link } from "react-router";
 import { filterTransactions, formatCurrency, formatDate, formatMonth, sortTransactions } from "../utils/finance.js";
 import EmptyState from "./EmptyState.jsx";
+import { Pagination } from "./Pagination.jsx";
+import { usePagination } from "./usePagination.js";
 
 function TransactionList({ transactions, categories = [], onDeleteTransaction, onEditTransaction, readOnly = false, limit = 5 }) {
   const [filter, setFilter] = useState("all");
@@ -14,13 +16,16 @@ function TransactionList({ transactions, categories = [], onDeleteTransaction, o
   const visible = readOnly ? sortTransactions(transactions).slice(0, limit) : filterTransactions(transactions, {
     type: filter, category: selectedCategory?.name ?? null, month: selectedMonth,
   });
+  const { itemsOnPage, ...pagination } = usePagination(
+    visible, readOnly ? limit : 5, JSON.stringify([filter, selectedCategory?.id, selectedMonth]),
+  );
 
   return (
-    <section className="transaction-panel panel mt-8 overflow-hidden text-ink" aria-label={readOnly ? "Recent Transactions" : "All Transactions"}>
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line p-4 sm:px-6">
+    <section className="transaction-panel panel text-ink" aria-label={readOnly ? "Recent Transactions" : "All Transactions"}>
+      <div className="panel-padding flex flex-wrap items-center justify-between gap-2 border-b border-line">
         <h2 className="text-xl font-bold">{readOnly ? "Recent Transactions" : "All Transactions"}</h2>
         {readOnly ? <Link to="/transaction" className="control rounded-xl px-4 py-2 text-sm font-medium">View All <i className="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i></Link> : (
-          <div className="grid w-full grid-cols-1 gap-2 min-[480px]:grid-cols-3 lg:w-auto">
+          <div className="transaction-filters grid w-full min-w-0 grid-cols-1 gap-2 min-[480px]:grid-cols-3">
             <select aria-label="Filter transactions by type" className="control w-full min-w-0 rounded-xl px-3 py-2 text-sm" onChange={(event) => setFilter(event.target.value)} value={filter}>
               <option value="all">All</option><option value="income">Income</option><option value="expense">Expense</option>
             </select>
@@ -35,13 +40,13 @@ function TransactionList({ transactions, categories = [], onDeleteTransaction, o
           </div>
         )}
       </div>
-      {visible.length === 0 ? <div className="p-4 sm:p-6"><EmptyState
+      {visible.length === 0 ? <div className="panel-padding"><EmptyState
         title={transactions.length === 0 ? "No transactions yet" : "No transactions match your filters"}
         description={transactions.length === 0 ? "Add your first income or expense to start tracking." : "Try another type, category, or month."}
       >
         {!readOnly && transactions.length > 0 && <button type="button" className="control rounded-xl px-4 py-2 text-sm" onClick={() => { setFilter("all"); setCategoryFilter(""); setMonthFilter("all"); }}>Clear filters</button>}
       </EmptyState></div> : <div className="divide-y divide-line">
-        {visible.map((transaction) => (
+        {itemsOnPage.map((transaction) => (
           <div key={transaction.id} className={`transaction-row ${readOnly ? "transaction-row-readonly" : "transaction-row-editable"}`}>
             <div className="min-w-0"><h3 className="break-words font-medium">{transaction.title}</h3><p className="break-words text-sm text-muted">{transaction.category}</p></div>
             <div className="min-w-0 text-right">
@@ -56,6 +61,7 @@ function TransactionList({ transactions, categories = [], onDeleteTransaction, o
           </div>
         ))}
       </div>}
+      {!readOnly && <Pagination label="Transactions pagination" {...pagination} />}
     </section>
   );
 }
