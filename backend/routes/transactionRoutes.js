@@ -10,6 +10,67 @@ const {
   deleteTransaction,
 } = require("../controllers/transactionController");
 
+/**
+ * @openapi
+ * /api/transactions:
+ *   get:
+ *     tags: [Transactions]
+ *     summary: List my transactions
+ *     responses:
+ *       '200':
+ *         description: Transactions ordered newest first
+ *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *   post:
+ *     tags: [Transactions]
+ *     summary: Create a transaction
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema: { $ref: '#/components/schemas/Transaction' }
+ *     responses:
+ *       '201':
+ *         description: Created transaction
+ *       '400': { description: 'Invalid request body' }
+ *       '401': { description: 'Missing, invalid or expired bearer token' }
+ * /api/transactions/{id}:
+ *   get:
+ *     tags: [Transactions]
+ *     summary: Get a transaction
+ *     parameters:
+ *       - $ref: '#/components/parameters/Id'
+ *     responses:
+ *       '200':
+ *         description: Transaction details
+ *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '404': { description: 'Resource not found' }
+ *   put:
+ *     tags: [Transactions]
+ *     summary: Replace a transaction
+ *     parameters:
+ *       - $ref: '#/components/parameters/Id'
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema: { $ref: '#/components/schemas/Transaction' }
+ *     responses:
+ *       '200':
+ *         description: Updated transaction
+ *       '400': { description: 'Invalid request body' }
+ *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '404': { description: 'Resource not found' }
+ *   delete:
+ *     tags: [Transactions]
+ *     summary: Delete a transaction
+ *     parameters:
+ *       - $ref: '#/components/parameters/Id'
+ *     responses:
+ *       '200':
+ *         description: Transaction deleted
+ *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '404': { description: 'Resource not found' }
+ */
 const router = express.Router();
 
 
