@@ -1,11 +1,9 @@
-import { expenseByCategory, formatCurrency, transactionTotals } from "../utils/finance.js";
+import { formatCurrency } from "../utils/finance.js";
 import EmptyState from "./EmptyState.jsx";
 import { Pagination } from "./Pagination.jsx";
 import { usePagination } from "./usePagination.js";
 
-const ExpanseOverview = ({ transactions, period, className = "panel panel-padding" }) => {
-  const categories = expenseByCategory(transactions);
-  const total = transactionTotals(transactions).expense;
+const ExpanseOverview = ({ categories, total, period, className = "panel panel-padding" }) => {
   const { itemsOnPage, ...pagination } = usePagination(categories, 5, period);
   return (
     <section className={className} aria-label="Expense Overview">

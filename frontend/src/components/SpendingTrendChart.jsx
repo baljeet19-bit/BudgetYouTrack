@@ -1,14 +1,12 @@
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { formatCurrency, formatMonth, monthlySpendingTrend } from "../utils/finance.js";
+import { formatCurrency, formatMonth } from "../utils/finance.js";
 import EmptyState from "./EmptyState.jsx";
 
 const shortMonth = new Intl.DateTimeFormat("en-IN", { month: "short" });
 const compactAmount = new Intl.NumberFormat("en-IN", { notation: "compact", maximumFractionDigits: 1 });
 const formatTick = (month) => shortMonth.format(new Date(`${month}-01T12:00:00`));
 
-export default function SpendingTrendChart({ transactions }) {
-  const data = monthlySpendingTrend(transactions);
-
+export default function SpendingTrendChart({ data }) {
   return (
     <section aria-labelledby="spending-trend-heading">
       <h2 id="spending-trend-heading" className="mb-2">Spending Trend</h2>
@@ -30,7 +28,7 @@ export default function SpendingTrendChart({ transactions }) {
                   itemStyle={{ color: "var(--color-ink)" }}
                   labelStyle={{ color: "var(--color-ink)" }}
                 />
-                <Line type="linear" dataKey="amount" stroke="var(--chart-clay)" strokeWidth={2} dot={{ r: 3 }} isAnimationActive={false} />
+                <Line type="linear" dataKey="expense" stroke="var(--chart-clay)" strokeWidth={2} dot={{ r: 3 }} isAnimationActive={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>

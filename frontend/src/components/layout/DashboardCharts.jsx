@@ -4,7 +4,7 @@ import IncomeExpenseChart from "../IncomeExpenseChart.jsx";
 import SpendingTrendChart from "../SpendingTrendChart.jsx";
 import MonthlyCashFlowChart from "../MonthlyCashFlowChart.jsx";
 
-export default function DashboardCharts({ transactions, totals, monthlyTotals, compactDesktop }) {
+export default function DashboardCharts({ categories, totals, monthlyTotals, compactDesktop }) {
   const [selection, setSelection] = useState("category");
   const monthlyChart = selection === "monthly" || selection === "net";
   const chart = monthlyChart && !compactDesktop ? "category" : selection;
@@ -21,8 +21,8 @@ export default function DashboardCharts({ transactions, totals, monthlyTotals, c
           {compactDesktop && <option value="net">Monthly net cash flow</option>}
         </select>
       </div>
-      {chart === "category" && <ExpenseChart transactions={transactions} embedded />}
-      {chart === "trend" && <SpendingTrendChart transactions={transactions} />}
+      {chart === "category" && <ExpenseChart categories={categories} totalExpenses={totals.expense} embedded />}
+      {chart === "trend" && <SpendingTrendChart data={monthlyTotals} />}
       {chart === "cash-flow" && <IncomeExpenseChart {...totals} embedded />}
       {chart === "monthly" && <MonthlyCashFlowChart data={monthlyTotals} embedded />}
       {chart === "net" && <MonthlyCashFlowChart data={monthlyTotals} net embedded />}

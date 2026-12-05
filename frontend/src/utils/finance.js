@@ -106,11 +106,18 @@ export function budgetProgress(budget, transactions) {
   const spentPaise = transactionsForMonth(transactions, budget.month)
     .filter((transaction) => transaction.type === "expense" && transaction.category === budget.category)
     .reduce((total, transaction) => total + toPaise(transaction.amount), 0);
-  const budgetPaise = toPaise(budget.amount);
-  const percentage = (spentPaise / budgetPaise) * 100;
-  return {
+  return budgetUsage({
+    amount: budget.amount,
     spent: spentPaise / 100,
-    remaining: (budgetPaise - spentPaise) / 100,
+    remaining: (toPaise(budget.amount) - spentPaise) / 100,
+  });
+}
+
+export function budgetUsage({ amount, spent, remaining }) {
+  const percentage = (toPaise(spent) / toPaise(amount)) * 100;
+  return {
+    spent: Number(spent),
+    remaining: Number(remaining),
     percentage,
     barPercentage: Math.min(percentage, 100),
     status: percentage > 100 ? "exceeded" : percentage >= 70 ? "warning" : "normal",

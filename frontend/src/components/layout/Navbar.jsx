@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { NavLink } from "react-router";
+import { useAuth } from "../../context/AuthContext.jsx";
 import logo from "../../assets/logo.png";
 
 const navItems = [
@@ -12,9 +13,23 @@ const navItems = [
 ];
 
 export default function Navbar() {
+  const { logout } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const [logoutError, setLogoutError] = useState("");
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme ?? "system");
   const toggleRef = useRef(null);
+
+  async function signOut() {
+    setSigningOut(true);
+    setLogoutError("");
+    try {
+      await logout();
+    } catch {
+      setLogoutError("Could not sign out. Refresh the page and try again.");
+      setSigningOut(false);
+    }
+  }
 
   function closeMenu() {
     if (!isMenuOpen) return;
@@ -26,11 +41,6 @@ export default function Navbar() {
     const nextTheme = event.target.value;
     setTheme(nextTheme);
     document.documentElement.dataset.theme = nextTheme;
-    try {
-      localStorage.setItem("budgetyoutrack:theme", nextTheme);
-    } catch {
-      // The theme still applies for this visit.
-    }
   }
 
   return (
@@ -70,6 +80,10 @@ export default function Navbar() {
             <option value="dark">Dark</option>
           </select>
         </div>
+        {logoutError && <p role="alert">{logoutError}</p>}
+        <button type="button" className="control px-4 py-2" onClick={signOut} disabled={signingOut}>
+          {signingOut ? "Signing out…" : "Sign out"}
+        </button>
       </div>
     </header>
   );
