@@ -1,54 +1,117 @@
 # BudgetYouTrack
 
-A React + Vite expense tracker written in JavaScript, with Tailwind CSS, React Router, Recharts, and Font Awesome.
+BudgetYouTrack is a personal finance app for tracking income and expenses, setting monthly budgets, and reviewing spending. React handles the interface, while an Express REST API stores each account's records in MySQL.
 
-- `frontend/` contains the React app, static assets, build configuration, and tests.
-- `backend/` is reserved for the server. The app currently saves data in the browser.
+## Features
 
-## Run and verify
+| Page | What you can do |
+| --- | --- |
+| Dashboard | View your balance, income, expenses, recent transactions, and spending by category. |
+| Transactions | Add, edit, and delete income or expenses. Filter by type, category, or month. |
+| Categories | Use predefined categories or manage your own. Categories in use are protected from deletion. |
+| Budgets | Set a monthly limit per category and see actual spending and the amount remaining. |
+| Reports | Review monthly and category totals and export a monthly CSV. |
+| Data | Download a JSON backup or merge records from a backup into your account. |
+
+Registration and login are public. The finance pages require a session. The API stores the JWT in an HttpOnly cookie, uses CSRF tokens for authenticated writes, and scopes financial records to the signed-in account.
+
+## Stack
+
+- **Frontend** — JavaScript, React, Vite, Tailwind CSS, React Router, Recharts, and Axios
+- **Backend** — Node.js, Express, MySQL, bcrypt, and Swagger UI
+
+## Run locally
+
+Use Node.js 24, npm, and MySQL 8. Run the setup commands from the repository root.
+
+### 1. Set up the database
+
+Create a database named `budgetyoutrack`. For a fresh database, apply the checked-in migrations in order, replacing `YOUR_MYSQL_USER` with your local MySQL username.
 
 ```sh
-cd frontend
-npm ci
-npm run dev
-npm run test
-npm run lint
-npm run build
+mysql -u YOUR_MYSQL_USER -p -e 'CREATE DATABASE IF NOT EXISTS budgetyoutrack CHARACTER SET utf8mb4'
+mysql -u YOUR_MYSQL_USER -p budgetyoutrack < backend/migrations/001_create_users.sql
+mysql -u YOUR_MYSQL_USER -p budgetyoutrack < backend/migrations/002_add_user_name.sql
+mysql -u YOUR_MYSQL_USER -p budgetyoutrack < backend/migrations/003_create_predefined_categories.sql
 ```
 
-The focused tests use Node's built-in test runner, so no testing dependency is required.
+<details>
+<summary>Create the remaining tables on a fresh database</summary>
 
-## Connected pages
+The checked-in migrations cover users and predefined categories. Open `mysql -u YOUR_MYSQL_USER -p budgetyoutrack` and run this schema to create the three finance tables.
 
-| Route | Behavior |
-| --- | --- |
-| `/` | Lifetime income, expense, balance, five newest transactions, and category spending |
-| `/transaction` | Add, edit, cancel, delete, and filter transactions by type, category, and month |
-| `/categories` | Add, rename, and safely delete shared categories |
-| `/budgets` | Monthly category budgets with actual spending, remaining amounts, and progress |
-| `/reports` | Monthly summaries, category spending, and responsive comparison charts |
-| `/data` | Download a backup, restore a backup, or load sample records |
+```sql
+CREATE TABLE categories (
+  id VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  name VARCHAR(255) NOT NULL,
+  UNIQUE KEY (user_id, name),
+  UNIQUE KEY (user_id, id),
+  FOREIGN KEY (user_id) REFERENCES users(id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
-`/transactions` redirects to `/transaction`. Budgets and Reports initially select the current local month; existing sample transactions are dated September 2026.
+CREATE TABLE transactions (
+  id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  category_id VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  amount DECIMAL(16,2) NOT NULL,
+  type ENUM('income', 'expense') NOT NULL,
+  transaction_date DATE NOT NULL,
+  KEY (user_id, transaction_date),
+  FOREIGN KEY (user_id, category_id) REFERENCES categories(user_id, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-## Browser storage and backups
+CREATE TABLE budgets (
+  id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+  user_id INT UNSIGNED NOT NULL,
+  category_id VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  budget_month DATE NOT NULL,
+  amount DECIMAL(16,2) NOT NULL,
+  UNIQUE KEY (user_id, category_id, budget_month),
+  FOREIGN KEY (user_id, category_id) REFERENCES categories(user_id, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+```
 
-`frontend/src/App.jsx` owns one data object containing `transactions`, `categories`, and `budgets`. Pages receive this data and mutation callbacks through props. Form values, filters, and edit selections stay local to their components. The shared helpers in `frontend/src/utils/finance.js` derive totals, chart data, and budget progress. Monetary calculations sum integer paise.
+</details>
 
-Transaction and budget category references remain category names. Renaming a category updates linked transactions and budgets atomically. Deleting a category is blocked while either collection references it. Budgets are unique by category and calendar month. Usage below 70% is normal, 70–100% warns, and above 100% is exceeded; the progress bar caps at 100% while showing actual usage and negative remaining amounts.
+### 2. Start the API
 
-New users start with seven categories and empty transactions and budgets. Changes save together to this browser's localStorage under `budgetyoutrack:data` and survive a refresh or reopening. If the browser cannot save, the app keeps the working records in memory and offers **Retry** and **Download backup**. Unreadable saved data stays intact until explicitly replaced. When another tab changes the saved data, choose **Use saved version** or **Download backup and keep this version** before automatic saving resumes.
+```sh
+cp .env.example backend/.env
+npm --prefix backend ci
+```
 
-Use **Data → Download backup** to save a versioned JSON file with all three collections. Keep it somewhere you trust because it contains your financial data. **Restore backup** checks the whole file and shows its record counts before you confirm replacement. Save a backup before clearing browser data or moving to another device.
+In `backend/.env`, set `DB_USER` and `DB_PASSWORD` to your MySQL credentials, add `DB_PORT=3306` for the default MySQL port, and set `JWT_SECRET` to a random value. You can generate one with `openssl rand -hex 32`.
 
-**Try sample data** on an empty Dashboard or the Data page offers to replace your records with four sample transactions. Back up your current records first if you want to keep them. Select September 2026 in Reports to view the samples.
+```sh
+npm --prefix backend run dev
+```
 
-After deleting a transaction or budget, **Undo** restores the most recent deletion. The notice follows you between pages and remains until you dismiss it, change the data again, or refresh.
+Swagger UI is available at [localhost:3000/api-docs](http://localhost:3000/api-docs). Log in there to set the session cookie, then put the returned `data.csrfToken` in the Swagger CSRF authorization field before trying protected writes.
 
-## Browser acceptance checks
+### 3. Start the frontend
 
-- Add a ₹450 Food expense and a budget for the same month. Verify both records and their calculated totals after refresh and reopening. Export from Data, then restore into a fresh browser profile and verify the counts and totals again.
-- Try an invalid or unsupported backup, then cancel a valid restore. Confirm both leave the existing records intact. Confirm sample replacement and select September 2026 in Reports.
-- Check storage failures, unreadable saved data, and edits from two tabs. Verify unsaved records remain available to export and the app preserves the saved copy until you choose a version.
-- Rename a category used by a transaction and a budget. Verify both references update and category deletion is blocked. Delete a transaction or budget, navigate, and undo. Check both the deletion and restoration survive refresh.
-- Test duplicate budgets, warning and exceeded states, combined transaction filters, edit cancellation, and report month changes. Check every route, keyboard focus, the mobile menu, and layouts at 320px, tablet, and desktop widths.
+Create `frontend/.env` with the following line.
+
+```dotenv
+VITE_API_URL=http://localhost:3000/api
+```
+
+In a second terminal, run:
+
+```sh
+npm --prefix frontend ci
+npm --prefix frontend run dev
+```
+
+Open [localhost:5173](http://localhost:5173) and register an account. If you use a different frontend origin, update `CLIENT_URL` in `backend/.env`.
+
+## Checks
+
+```sh
+npm --prefix backend test
+npm --prefix frontend run build
+```
+
+The default backend tests skip the MySQL integration cases. To include those cases, use a local test database and run `BUDGET_MYSQL_TEST=1 REPORT_MYSQL_TEST=1 npm --prefix backend test`.
