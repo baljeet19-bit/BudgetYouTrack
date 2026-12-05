@@ -2,6 +2,7 @@ const { before, after, test } = require("node:test");
 const assert = require("node:assert/strict");
 const { randomUUID } = require("node:crypto");
 const express = require("express");
+const cookieParser = require("cookie-parser");
 const jwt = require("jsonwebtoken");
 const db = require("../config/db");
 const router = require("../routes/reportRoutes");
@@ -13,6 +14,7 @@ const token = (id, expiresIn = 300) =>
 let server;
 before(async () => {
   const app = express();
+  app.use(cookieParser());
   app.use("/api/reports", router);
   await new Promise((resolve, reject) => {
     server = app.listen(0, "127.0.0.1", resolve).once("error", reject);
@@ -25,7 +27,7 @@ after(async () => {
 
 function get(path, auth) {
   return fetch(`http://127.0.0.1:${server.address().port}/api/reports/${path}`, {
-    headers: auth ? { Authorization: "Bearer " + auth } : {},
+    headers: auth ? { Cookie: "token=" + auth } : {},
   });
 }
 

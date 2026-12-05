@@ -14,7 +14,7 @@ const { validateMonth, getMonthly, getCategoryWise, exportCsv } = require("../co
  *       '200':
  *         description: Income, expenses, net savings, transaction count and savings rate
  *       '400': { description: 'Missing or invalid month' }
- *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '401': { description: 'Missing, invalid or expired session cookie' }
  * /api/reports/category-wise:
  *   get:
  *     tags: [Reports]
@@ -25,7 +25,7 @@ const { validateMonth, getMonthly, getCategoryWise, exportCsv } = require("../co
  *       '200':
  *         description: Spending and expense transaction count by category
  *       '400': { description: 'Missing or invalid month' }
- *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '401': { description: 'Missing, invalid or expired session cookie' }
  * /api/reports/export:
  *   get:
  *     tags: [Reports]
@@ -39,7 +39,7 @@ const { validateMonth, getMonthly, getCategoryWise, exportCsv } = require("../co
  *           text/csv:
  *             schema: { type: string }
  *       '400': { description: 'Missing or invalid month' }
- *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '401': { description: 'Missing, invalid or expired session cookie' }
  */
 const router = express.Router();
 router.use(jwtAuthMiddleware);

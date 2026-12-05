@@ -5,6 +5,7 @@ const jwt = require("jsonwebtoken");
 const router = require("../routes/budgetRoutes");
 const Budget = require("../models/budgetModel");
 const db = require("../config/db");
+const { createCsrfToken } = require("../middleware/csrfProtection");
 
 process.env.JWT_SECRET = "budget-test-key";
 const token = (id, expiresIn = 300) =>
@@ -14,14 +15,18 @@ const body = { categoryId: "food", month: "2026-12", amount: "5000.00" };
 // Dispatch through the Express router without opening a listening socket.
 function request(method, url, auth, body) {
   const query = Object.fromEntries(new URL(url, "http://localhost").searchParams);
-  const headers = auth ? { authorization: "Bearer " + auth } : {};
   return new Promise((resolve, reject) => {
     const res = {
       statusCode: 200,
       status(code) { this.statusCode = code; return this; },
       json(json) { resolve({ status: this.statusCode, ...json }); },
     };
-    router.handle({ method, url, headers, query, body }, res,
+    const req = {
+      method, url, query, body,
+      cookies: { token: auth },
+      get: (name) => auth && name === "X-CSRF-Token" ? createCsrfToken(auth) : undefined,
+    };
+    router.handle(req, res,
       (err) => reject(err || new Error("Unmatched route")));
   });
 }
@@ -48,10 +53,10 @@ test("invalid months, amounts and category IDs return 400", async () => {
 
 test("writes use the JWT owner and translate model errors", async (t) => {
   const auth = token(1);
-  const owns = t.mock.method(Budget, "ownsCategory", async () => false);
+  const owns = t.mock.method(db, "execute", async () => [[]]);
   assert.equal((await request("POST", "/", auth, { ...body, userId: "2" })).status, 400);
-  assert.deepEqual(owns.mock.calls[0].arguments, ["1", "food"]);
-  owns.mock.mockImplementation(async () => true);
+  assert.deepEqual(owns.mock.calls[0].arguments[1], ["1", "food"]);
+  owns.mock.mockImplementation(async () => [[{ owned: 1 }]]);
   t.mock.method(Budget, "createBudget", async () => {
     throw Object.assign(new Error(), { code: "ER_DUP_ENTRY" });
   });

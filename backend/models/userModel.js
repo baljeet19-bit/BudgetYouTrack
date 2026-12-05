@@ -5,7 +5,6 @@ async function createUser(email, passwordHash, name = null) {
     "INSERT INTO users (email, password_hash, name) VALUES (?, ?, ?)",
     [email, passwordHash, name],
   );
-
   return { id: result.insertId, email };
 }
 

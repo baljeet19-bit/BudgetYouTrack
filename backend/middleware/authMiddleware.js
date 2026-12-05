@@ -1,33 +1,27 @@
 const jwt = require("jsonwebtoken");
+const { randomUUID } = require("node:crypto");
+const { verifyCsrfToken } = require("./csrfProtection");
 
 // Verify JWT token
 const jwtAuthMiddleware = (req, res, next) => {
-  const authorization = req.headers.authorization;
+  const token = req.cookies?.token;
 
-  // Check authorization header
-  const match = authorization?.match(/^Bearer\s+(\S+)$/i);
-
-  if (!match) {
+  if (!token) {
     return res.status(401).json({
       success: false,
-      message: "Unauthorized: Token is required",
+      message: "Authentication required",
     });
   }
 
-  // Extract JWT token
-  const token = match[1];
-
   try {
-    // Verify JWT token
     const decoded = jwt.verify(token, process.env.JWT_SECRET, {
       algorithms: ["HS256"],
     });
 
-    // Validate token payload
     if (
       typeof decoded.sub !== "string" ||
       !/^[1-9]\d*$/.test(decoded.sub) ||
-      typeof decoded.exp !== "number"
+      !Number.isFinite(decoded.exp)
     ) {
       return res.status(401).json({
         success: false,
@@ -35,25 +29,17 @@ const jwtAuthMiddleware = (req, res, next) => {
       });
     }
 
-    // Store authenticated user ID
     req.user = {
       id: decoded.sub,
     };
-
-    next();
   } catch (error) {
-    if (error.name === "TokenExpiredError") {
-      return res.status(401).json({
-        success: false,
-        message: "Token expired. Please login again",
-      });
-    }
-
     return res.status(401).json({
       success: false,
-      message: "Invalid token",
+      message: "Invalid or expired token",
     });
   }
+
+  return verifyCsrfToken(req, res, next);
 };
 
 // Generate JWT token
@@ -65,6 +51,7 @@ const generateToken = (userId) => {
     process.env.JWT_SECRET,
     {
       algorithm: "HS256",
+      jwtid: randomUUID(),
       expiresIn: process.env.JWT_EXPIRES_IN || "1h",
     },
   );

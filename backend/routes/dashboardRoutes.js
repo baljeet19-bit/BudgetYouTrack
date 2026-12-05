@@ -18,7 +18,7 @@ const {
  *     responses:
  *       '200':
  *         description: Total income, expenses and balance
- *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '401': { description: 'Missing, invalid or expired session cookie' }
  * /api/dashboard/recent-transactions:
  *   get:
  *     tags: [Dashboard]
@@ -26,7 +26,7 @@ const {
  *     responses:
  *       '200':
  *         description: Up to five transactions ordered newest first
- *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '401': { description: 'Missing, invalid or expired session cookie' }
  * /api/dashboard/category-spending:
  *   get:
  *     tags: [Dashboard]
@@ -34,7 +34,7 @@ const {
  *     responses:
  *       '200':
  *         description: Expense totals by category ordered highest first
- *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '401': { description: 'Missing, invalid or expired session cookie' }
  * /api/dashboard/expense-overview:
  *   get:
  *     tags: [Dashboard]
@@ -42,7 +42,7 @@ const {
  *     responses:
  *       '200':
  *         description: Monthly income and expense totals
- *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '401': { description: 'Missing, invalid or expired session cookie' }
  */
 const router = express.Router();
 

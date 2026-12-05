@@ -12,8 +12,8 @@ const { getProfile } = require("../controllers/userController");
  *     summary: Get my profile
  *     responses:
  *       '200':
- *         description: User ID, name and email in data.user
- *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *         description: Profile in data.user and session CSRF token in data.csrfToken
+ *       '401': { description: 'Missing, invalid or expired session cookie' }
  *       '404': { description: 'Resource not found' }
  */
 const router = express.Router();

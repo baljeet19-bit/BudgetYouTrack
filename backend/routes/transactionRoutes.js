@@ -19,7 +19,7 @@ const {
  *     responses:
  *       '200':
  *         description: Transactions ordered newest first
- *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '401': { description: 'Missing, invalid or expired session cookie' }
  *   post:
  *     tags: [Transactions]
  *     summary: Create a transaction
@@ -32,7 +32,7 @@ const {
  *       '201':
  *         description: Created transaction
  *       '400': { description: 'Invalid request body' }
- *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '401': { description: 'Missing, invalid or expired session cookie' }
  * /api/transactions/{id}:
  *   get:
  *     tags: [Transactions]
@@ -42,7 +42,7 @@ const {
  *     responses:
  *       '200':
  *         description: Transaction details
- *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '401': { description: 'Missing, invalid or expired session cookie' }
  *       '404': { description: 'Resource not found' }
  *   put:
  *     tags: [Transactions]
@@ -58,7 +58,7 @@ const {
  *       '200':
  *         description: Updated transaction
  *       '400': { description: 'Invalid request body' }
- *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '401': { description: 'Missing, invalid or expired session cookie' }
  *       '404': { description: 'Resource not found' }
  *   delete:
  *     tags: [Transactions]
@@ -68,7 +68,7 @@ const {
  *     responses:
  *       '200':
  *         description: Transaction deleted
- *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '401': { description: 'Missing, invalid or expired session cookie' }
  *       '404': { description: 'Resource not found' }
  */
 const router = express.Router();

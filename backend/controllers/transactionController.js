@@ -1,4 +1,5 @@
 const Transaction = require("../models/transactionModel");
+const { ensureCategory } = require("../models/categoryModel");
 
 const validateTransaction = (body) => {
   const { title, amount, type, categoryId, date } = body || {};
@@ -98,6 +99,10 @@ const createTransaction = async (req, res, next) => {
       });
     }
 
+    if (!(await ensureCategory(userId, req.body.categoryId))) {
+      return res.status(400).json({ success: false, message: "Invalid category for this user" });
+    }
+
     const transaction = await Transaction.createTransaction(userId, {
       ...req.body,
       title: req.body.title.trim(),
@@ -135,6 +140,10 @@ const updateTransaction = async (req, res, next) => {
         success: false,
         message: validationError,
       });
+    }
+
+    if (!(await ensureCategory(userId, req.body.categoryId))) {
+      return res.status(400).json({ success: false, message: "Invalid category for this user" });
     }
 
     const affectedRows = await Transaction.updateTransaction(userId, id, {

@@ -13,7 +13,8 @@ const getSummary = async (userId) => {
 
       COALESCE(SUM(
         CASE WHEN type = 'income' THEN amount ELSE -amount END
-      ), 0) AS balance
+      ), 0) AS balance,
+      COUNT(*) AS totalTransactions
 
     FROM transactions
     WHERE user_id = ?`,
@@ -32,7 +33,7 @@ const getRecentTransactions = async (userId) => {
       t.type,
       t.category_id AS categoryId,
       c.name AS category,
-      t.transaction_date AS date
+      DATE_FORMAT(t.transaction_date, '%Y-%m-%d') AS date
 
     FROM transactions t
 

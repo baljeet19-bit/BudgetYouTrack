@@ -16,7 +16,7 @@ const {
  *       '200':
  *         description: Budget limits with spent and remaining amounts
  *       '400': { description: 'Missing or invalid month' }
- *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '401': { description: 'Missing, invalid or expired session cookie' }
  *   post:
  *     tags: [Budgets]
  *     summary: Create a monthly budget
@@ -29,7 +29,7 @@ const {
  *       '201':
  *         description: Created budget ID
  *       '400': { description: 'Invalid request body' }
- *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '401': { description: 'Missing, invalid or expired session cookie' }
  *       '409': { description: 'Budget already exists for this category and month' }
  * /api/budgets/{id}:
  *   put:
@@ -46,7 +46,7 @@ const {
  *       '200':
  *         description: Updated budget ID
  *       '400': { description: 'Invalid request body' }
- *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '401': { description: 'Missing, invalid or expired session cookie' }
  *       '404': { description: 'Resource not found' }
  *       '409': { description: 'Budget already exists for this category and month' }
  *   delete:
@@ -57,7 +57,7 @@ const {
  *     responses:
  *       '200':
  *         description: Budget deleted
- *       '401': { description: 'Missing, invalid or expired bearer token' }
+ *       '401': { description: 'Missing, invalid or expired session cookie' }
  *       '404': { description: 'Resource not found' }
  */
 const router = express.Router();

@@ -9,7 +9,7 @@ const selectTransactions = `
     t.type,
     t.category_id AS categoryId,
     c.name AS category,
-    t.transaction_date AS date
+    DATE_FORMAT(t.transaction_date, '%Y-%m-%d') AS date
   FROM transactions t
   INNER JOIN categories c
     ON t.category_id = c.id

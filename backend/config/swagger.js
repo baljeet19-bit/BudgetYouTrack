@@ -10,7 +10,7 @@ const options = {
     info: {
       title: "BudgetYouTrack API",
       version: "1.0.0",
-      description: "Personal expense management REST API",
+      description: "Log in to set the session cookie. Paste data.csrfToken from login or GET /api/users/me into the CSRF authorization field to make authenticated writes.",
     },
 
     servers: [
@@ -74,17 +74,22 @@ const options = {
         },
       },
       securitySchemes: {
-        bearerAuth: {
-          type: "http",
-          scheme: "bearer",
-          bearerFormat: "JWT",
+        cookieAuth: {
+          type: "apiKey",
+          in: "cookie",
+          name: "token",
+        },
+        csrfToken: {
+          type: "apiKey",
+          in: "header",
+          name: "X-CSRF-Token",
         },
       },
     },
 
     security: [
       {
-        bearerAuth: [],
+        cookieAuth: [],
       },
     ],
   },
@@ -93,5 +98,13 @@ const options = {
 };
 
 const swaggerSpec = swaggerJsdoc(options);
+for (const path of Object.values(swaggerSpec.paths)) {
+  for (const method of ["post", "put", "delete", "patch"]) {
+    const operation = path[method];
+    if (operation && !operation.security) {
+      operation.security = [{ cookieAuth: [], csrfToken: [] }];
+    }
+  }
+}
 
 module.exports = swaggerSpec;

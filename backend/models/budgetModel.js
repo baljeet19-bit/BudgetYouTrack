@@ -21,14 +21,6 @@ const getBudgets = async (userId, monthStart) => {
   return rows;
 };
 
-const ownsCategory = async (userId, categoryId) => {
-  const [rows] = await db.execute(
-    "SELECT 1 FROM categories WHERE user_id = ? AND id = ?",
-    [userId, categoryId],
-  );
-  return rows.length > 0;
-};
-
 const createBudget = async (userId, { categoryId, month, amount }) => {
   const id = randomUUID();
   await db.execute(
@@ -56,4 +48,4 @@ const deleteBudget = async (userId, id) => {
   return result.affectedRows;
 };
 
-module.exports = { getBudgets, ownsCategory, createBudget, updateBudget, deleteBudget };
+module.exports = { getBudgets, createBudget, updateBudget, deleteBudget };

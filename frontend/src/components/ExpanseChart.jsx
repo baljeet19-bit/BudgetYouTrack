@@ -6,7 +6,7 @@ import {
   Tooltip,
   ResponsiveContainer,
 } from "recharts";
-import { expenseByCategory, formatCurrency, transactionTotals } from "../utils/finance.js";
+import { formatCurrency } from "../utils/finance.js";
 import EmptyState from "./EmptyState.jsx";
 import { Pagination } from "./Pagination.jsx";
 import { usePagination } from "./usePagination.js";
@@ -20,14 +20,12 @@ const COLORS = [
   "var(--chart-olive)",
 ];
 
-function ExpenseChart({ transactions, period, embedded = false, emptyDescription = "Add an expense to see its category breakdown." }) {
-  const chartData = expenseByCategory(transactions).map((entry, index) => ({
+function ExpenseChart({ categories, totalExpenses, period, embedded = false, emptyDescription = "Add an expense to see its category breakdown." }) {
+  const chartData = categories.map((entry, index) => ({
     ...entry,
     color: COLORS[index % COLORS.length],
   }));
   const { itemsOnPage, ...pagination } = usePagination(chartData, 5, period);
-
-  const totalExpenses = transactionTotals(transactions).expense;
 
   return (
     <section

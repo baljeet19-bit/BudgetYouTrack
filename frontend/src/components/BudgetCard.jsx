@@ -1,4 +1,4 @@
-import { budgetProgress, formatCurrency, formatMonth } from "../utils/finance.js";
+import { budgetUsage, formatCurrency, formatMonth } from "../utils/finance.js";
 
 const statuses = {
   normal: { label: "On track", text: "text-success", bar: "bg-success", border: "border-success/25", icon: "fa-circle-check" },
@@ -6,8 +6,8 @@ const statuses = {
   exceeded: { label: "Budget exceeded", text: "text-danger", bar: "bg-danger", border: "border-danger/30", icon: "fa-circle-exclamation" },
 };
 
-export default function BudgetCard({ budget, transactions, onEdit, onDelete }) {
-  const progress = budgetProgress(budget, transactions);
+export default function BudgetCard({ budget, busy, onEdit, onDelete }) {
+  const progress = budgetUsage(budget);
   const style = statuses[progress.status];
   const percentage = progress.percentage.toLocaleString("en-IN", { maximumFractionDigits: 1 });
   return (
@@ -15,8 +15,8 @@ export default function BudgetCard({ budget, transactions, onEdit, onDelete }) {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0"><h3 className="break-words text-lg font-semibold">{budget.category}</h3><p className="mt-1 text-sm text-muted">{formatMonth(budget.month)}</p></div>
         <div className="flex shrink-0 gap-1">
-          <button type="button" className="icon-button text-muted hover:bg-accent-soft" onClick={() => onEdit(budget)} aria-label={`Edit ${budget.category} budget`}><i className="fa-solid fa-pen" aria-hidden="true"></i></button>
-          <button type="button" className="icon-button text-danger hover:bg-danger/10" onClick={() => onDelete(budget.id)} aria-label={`Delete ${budget.category} budget`}><i className="fa-solid fa-trash" aria-hidden="true"></i></button>
+          <button type="button" className="icon-button text-muted hover:bg-accent-soft" disabled={busy} onClick={() => onEdit(budget)} aria-label={`Edit ${budget.category} budget`}><i className="fa-solid fa-pen" aria-hidden="true"></i></button>
+          <button type="button" className="icon-button text-danger hover:bg-danger/10" disabled={busy} onClick={() => onDelete(budget.id)} aria-label={`Delete ${budget.category} budget`}><i className="fa-solid fa-trash" aria-hidden="true"></i></button>
         </div>
       </div>
       <dl className="mt-3 space-y-2 text-sm">

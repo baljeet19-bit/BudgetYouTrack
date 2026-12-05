@@ -4,8 +4,8 @@ const spec = require("../config/swagger");
 
 test("Swagger documents each API router's methods and paths", () => {
   const modules = {
-    auth: "auth", users: "user", transactions: "transaction",
-    budgets: "budget", dashboard: "dashboard", reports: "report",
+    auth: "auth", users: "user", categories: "category", transactions: "transaction",
+    budgets: "budget", dashboard: "dashboard", reports: "report", backups: "backup",
   };
   for (const [prefix, name] of Object.entries(modules)) {
     const router = require(`../routes/${name}Routes`);
@@ -16,7 +16,11 @@ test("Swagger documents each API router's methods and paths", () => {
       for (const method of Object.keys(route.methods)) {
         const operation = spec.paths[path]?.[method];
         assert.ok(operation?.responses, `Missing ${method} ${path}`);
-        assert.deepEqual(operation.security ?? spec.security, prefix === "auth" ? [] : [{ bearerAuth: [] }]);
+        const publicAuth = path === "/api/auth/login" || path === "/api/auth/register";
+        const security = method === "get"
+          ? [{ cookieAuth: [] }]
+          : [{ cookieAuth: [], csrfToken: [] }];
+        assert.deepEqual(operation.security ?? spec.security, publicAuth ? [] : security);
       }
     }
   }

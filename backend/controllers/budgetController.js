@@ -1,4 +1,5 @@
 const Budget = require("../models/budgetModel");
+const { ensureCategory } = require("../models/categoryModel");
 
 const validMonth = (month) =>
   typeof month === "string" && /^[1-9]\d{3}-(0[1-9]|1[0-2])$/.test(month);
@@ -14,7 +15,7 @@ const validateBudget = async (req, res, next) => {
   if (typeof amount !== "string" || !/^\d{1,14}(\.\d{1,2})?$/.test(amount) || !/[1-9]/.test(amount)) {
     return fail(res, 400, "Amount must be a positive decimal string with up to two decimal places");
   }
-  if (!(await Budget.ownsCategory(req.user.id, categoryId))) {
+  if (!(await ensureCategory(req.user.id, categoryId))) {
     return fail(res, 400, "Invalid category for this user");
   }
   next();

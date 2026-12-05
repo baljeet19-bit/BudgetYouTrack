@@ -3,6 +3,8 @@ const { scrypt, timingSafeEqual } = require("node:crypto");
 const { promisify } = require("node:util");
 const { createUser, findUserByEmail } = require("../models/userModel");
 const { generateToken } = require("../middleware/authMiddleware");
+const cookieOptions = require("../config/cookie");
+const { createCsrfToken } = require("../middleware/csrfProtection");
 const SALT_ROUNDS = 12;
 const deriveKey = promisify(scrypt);
 const INVALID_CREDENTIALS = {
@@ -97,13 +99,21 @@ const login = async (req, res) => {
     }
 
     const token = generateToken(user.id);
+    res.cookie("token", token, {
+      ...cookieOptions,
+      maxAge: 60 * 60 * 1000,
+    });
 
-    return res.status(200).json({
+    return res.set("Cache-Control", "no-store").status(200).json({
       success: true,
       message: "Login successful",
       data: {
-        token,
-        user: { id: user.id, name: user.name, email: user.email },
+        csrfToken: createCsrfToken(token),
+        user: {
+          id: user.id,
+          name: user.name,
+          email: user.email,
+        },
       },
     });
   } catch (error) {
@@ -115,4 +125,13 @@ const login = async (req, res) => {
   }
 };
 
-module.exports = { register, login };
+const logout = (req, res) => {
+  res.clearCookie("token", cookieOptions);
+
+  return res.status(200).json({
+    success: true,
+    message: "Logout successful",
+  });
+};
+
+module.exports = { register, login, logout };
