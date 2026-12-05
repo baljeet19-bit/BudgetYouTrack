@@ -18,7 +18,11 @@ const jwtAuthMiddleware = (req, res, next) => {
       algorithms: ["HS256"],
     });
 
-    if (!decoded.sub || !Number.isFinite(decoded.exp)) {
+    if (
+      typeof decoded.sub !== "string" ||
+      !/^[1-9]\d*$/.test(decoded.sub) ||
+      !Number.isFinite(decoded.exp)
+    ) {
       return res.status(401).json({
         success: false,
         message: "Invalid token",
